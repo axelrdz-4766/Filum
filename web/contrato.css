@@ -1,0 +1,129 @@
+.contratos-panel {
+  display: grid;
+  gap: 0.55rem;
+}
+.contratos-panel .proponer-cambio {
+  color: #534184;
+  border-color: #cec4ed;
+  font-weight: 600;
+  justify-self: start;
+}
+.ficha-contrato,
+.form-contrato {
+  background: var(--paper, #fff);
+  border: 1px solid #dcd7e8;
+  border-radius: 12px;
+  padding: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.ficha-contrato > small {
+  color: #614b8c;
+  font-weight: 650;
+}
+.ficha-contrato h3 {
+  font:
+    1.15rem/1.25 "Filum Manuscrita",
+    sans-serif;
+  margin: 0.5rem 0 0.8rem;
+}
+.ficha-contrato p,
+.ficha-contrato ul {
+  margin: 0.35rem 0 0.65rem;
+}
+.contratos-panel summary {
+  cursor: pointer;
+}
+.form-contrato label {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+.form-contrato textarea {
+  min-height: 3.2rem;
+  resize: vertical;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d4cde2;
+  border-radius: 6px;
+  padding: 0.35rem;
+}
+.botones-contrato {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+.selector-comparacion {
+  display: inline-flex;
+  border: 1px solid #cec4e7;
+  border-radius: 8px;
+  padding: 2px;
+  margin: 0.3rem 0;
+}
+.selector-comparacion button {
+  border: 0;
+}
+.selector-comparacion [aria-pressed="true"] {
+  background: #ebe5fb;
+  color: #513875;
+}
+.aviso-comparacion {
+  position: absolute;
+  z-index: 4;
+  left: 0.8rem;
+  top: 4.4rem;
+  background: #f6f2fe;
+  border: 1px solid #c7b9e6;
+  border-radius: 8px;
+  padding: 0.3rem 0.55rem;
+}
+.aviso-comparacion button {
+  margin-left: 0.3rem;
+}
+.revision-contrato {
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  background: #f8f6fc;
+  border-radius: 8px;
+}
+.revision-contrato pre {
+  white-space: pre-wrap;
+  max-height: 15rem;
+  overflow: auto;
+  font-size: 0.78rem;
+}
+.contratos-panel .estado-archivo {
+  display: block;
+  color: #615a6b;
+}
+.form-contrato label.activar-salidas {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.form-contrato label.activar-salidas input {
+  width: auto;
+}
+.salidas-contrato {
+  border: 1px solid #dcd7e8;
+  border-radius: 6px;
+  min-width: 0;
+}
+.salidas-contrato > div {
+  margin: 0.25rem 0 0.6rem;
+}
+.panel .contratos-panel:not(:empty) { margin-block-end: .8rem; }
+.ficha-contrato > button, .ficha-contrato > details,
+.revision-contrato > button { margin-block-start: .45rem; }
+
+.impacto-contrato, .aviso-mapa-parche { display:block; margin:10px 0; padding:9px 10px; border-left:3px solid #aaa0de; background:#f8f7fc; line-height:1.45; overflow-wrap:anywhere }
+.impacto-contrato ul { padding-left:18px }
+.impacto-contrato li + li { margin-top:6px }
+.impacto-contrato > div { margin:9px 0 }
+
+.resultado-contrato[open] { padding-block:6px; border-block:1px solid var(--linea); margin-block:10px }
+.resultado-contrato > button { display:block; margin-top:8px }
+.resultado-contrato > ul, .resultado-contrato details ul { padding-left:18px }
+.resultado-contrato > summary { font-weight:600 }
+.resultado-contrato li { padding-block:3px }

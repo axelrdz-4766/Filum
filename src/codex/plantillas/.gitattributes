@@ -1,0 +1,4 @@
+# La revisión de los controles debe ser idéntica en cada sistema.
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf

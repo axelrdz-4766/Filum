@@ -1,0 +1,28 @@
+{
+  "name": "filum-taller",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p web && esbuild web/app.ts --bundle --format=esm --outfile=web/dist/app.js && node web/build.mjs",
+    "test": "npm run test:beta",
+    "test:idiomas": "node --test --test-concurrency=2 tests/idioma.test.mjs tests/errores-idioma.test.mjs tests/guias-idioma.test.mjs tests/inicio-v7.test.mjs",
+    "test:beta": "node --test --test-concurrency=2 tests/arranque-cli.test.mjs tests/vueltas-grafo.test.mjs tests/vueltas.test.mjs tests/comparar-recorrido.test.mjs tests/encuadre-recorrido.test.mjs tests/practica.test.mjs tests/practica-ejecutar.test.mjs tests/recuperar-guardado.test.mjs tests/medicion-sistemas.test.mjs tests/idioma.test.mjs tests/errores-idioma.test.mjs tests/guias-idioma.test.mjs tests/inicio-v7.test.mjs",
+    "ejemplo:entrega": "node metodo/evaluacion/entrega/ejemplo.mjs",
+    "test:entrega": "node --test --test-concurrency=2 tests/taquilla.test.mjs tests/entrega.test.mjs tests/entradas-entrega.test.mjs tests/ejecucion.test.mjs tests/rastro-entrega.test.mjs tests/revisar-entrega.test.mjs tests/fragmento-entrega.test.mjs tests/resumen-entrega.test.mjs tests/prioridad-entrega.test.mjs",
+    "test:agentes": "node --test --test-concurrency=1 tests/matriz-agentes.test.mjs tests/relevo.test.mjs tests/mapa-trabajo.test.mjs tests/accesos-mcp.test.mjs tests/api-agente.test.mjs tests/claude.test.mjs tests/gemini.test.mjs tests/ollama.test.mjs tests/perfiles.test.mjs tests/permisos-agente.test.mjs tests/asistido.test.mjs tests/directo.test.mjs tests/correcciones.test.mjs tests/localizar-fallo.test.mjs",
+    "test:taller": "node --test --test-concurrency=2 tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "typescript": "~5.9.0"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "elkjs": "0.11.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

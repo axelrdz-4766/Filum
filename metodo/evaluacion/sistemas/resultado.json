@@ -1,0 +1,123 @@
+{
+  "ampliar": false,
+  "criticas": 0,
+  "clases": {
+    "A": 0,
+    "B": 0,
+    "ambos": 10,
+    "ninguno": 2,
+    "inconcluso": 0
+  },
+  "diferencia": 0,
+  "duraciones": [
+    13473,
+    16542.5
+  ],
+  "mejora": -0.22782602241520067,
+  "brazos": {
+    "A": {
+      "aciertos": 10,
+      "ms": 166086,
+      "mediana": 13473,
+      "llamadas": 91,
+      "entrada": 792950,
+      "cache": 737393,
+      "salida": 4898
+    },
+    "B": {
+      "aciertos": 10,
+      "ms": 197962,
+      "mediana": 16524.5,
+      "llamadas": 115,
+      "entrada": 1088548,
+      "cache": 1014697,
+      "salida": 6215
+    }
+  },
+  "pares": [
+    {
+      "id": "r1-A1",
+      "a": 13165,
+      "b": 16031,
+      "clase": "ninguno",
+      "critica": false
+    },
+    {
+      "id": "r1-B1",
+      "a": 15502,
+      "b": 17279,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r1-C1",
+      "a": 12792,
+      "b": 17880,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r1-A2",
+      "a": 13988,
+      "b": 18529,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r1-B2",
+      "a": 13118,
+      "b": 15760,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r1-C2",
+      "a": 14567,
+      "b": 16346,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-C2",
+      "a": 12434,
+      "b": 15438,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-B2",
+      "a": 14158,
+      "b": 14404,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-A2",
+      "a": 13391,
+      "b": 16831,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-C1",
+      "a": 13357,
+      "b": 16022,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-B1",
+      "a": 13555,
+      "b": 16739,
+      "clase": "ambos",
+      "critica": false
+    },
+    {
+      "id": "r2-A1",
+      "a": 16059,
+      "b": 16703,
+      "clase": "ninguno",
+      "critica": false
+    }
+  ]
+}

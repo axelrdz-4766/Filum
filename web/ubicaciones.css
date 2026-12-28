@@ -1,0 +1,81 @@
+.papel :is(.nodo, .edge)[data-evidencia] {
+  --tinta-prueba: #814300;
+  --papel-prueba: #fff4d7;
+}
+.papel :is(.nodo, .edge)[data-evidencia="fallo"] {
+  --tinta-prueba: #9c1939;
+  --papel-prueba: #fff0f2;
+}
+.papel .nodo[data-evidencia] {
+  overflow: visible;
+}
+.papel .edge[data-evidencia] {
+  background: var(--papel-prueba);
+  color: var(--tinta-prueba);
+  border-radius: 5px;
+}
+.papel :is(.edge, .nodo)[data-evidencia]::after {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: var(--papel-prueba);
+  color: var(--tinta-prueba);
+  content: "!  Revisar";
+  font:
+    600 12px/1.4 system-ui,
+    sans-serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.papel :is(.edge, .nodo)[data-evidencia="fallo"]::after {
+  content: "×  Falló";
+}
+.continuar-fallo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.continuar-fallo > :is(small, span),
+.punto-criterio {
+  display: block;
+  flex-basis: 100%;
+  color: #594d70;
+  font:
+    500 13px/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.continuar-fallo button,
+.vinculo-criterio select {
+  min-height: 36px;
+  white-space: normal;
+  max-width: 100%;
+}
+@media (pointer: coarse) {
+  .continuar-fallo button,
+  .vinculo-criterio select {
+    min-height: 44px;
+  }
+}
+.origen-recibo {
+  font:
+    500 13px/1.5 system-ui,
+    sans-serif;
+  color: #504264;
+}
+.origen-recibo small {
+  display: block;
+  margin: 4px 0;
+}
+:lang(en) .papel :is(.edge, .nodo)[data-evidencia]::after {
+  content: "!  Review";
+}
+:lang(en) .papel :is(.edge, .nodo)[data-evidencia="fallo"]::after {
+  content: "×  Failed";
+}

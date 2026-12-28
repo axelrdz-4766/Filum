@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {siguiente} from "./pedidos.mjs";
+test("Pedir los datos si la dirección solo tiene espacios",()=>{
+  assert.equal(siguiente("  "), "Pedir los datos");
+  assert.equal(siguiente("\t \n"), "Pedir los datos");
+});
+test("Preparar una entrega con dirección",()=>{
+  assert.equal(siguiente(" Avenida 7 "), "Preparar paquete");
+});
+test("Seguir pidiendo una dirección cuando falta",()=>{
+  for(const dato of [null,undefined,""]) assert.equal(siguiente(dato), "Pedir los datos");
+});

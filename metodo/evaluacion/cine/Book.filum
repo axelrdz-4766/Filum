@@ -1,0 +1,55 @@
+{
+  "id": "cinema-book",
+  "formato": 7,
+  "pasos": [
+    {
+      "id": "pedir",
+      "tipo": "accion",
+      "nombre": "Request a ticket",
+      "x": 403,
+      "y": 98
+    },
+    {
+      "id": "cupo",
+      "tipo": "decision",
+      "nombre": "Are seats available?",
+      "x": 403,
+      "y": 280,
+      "regla": "You can book a ticket when at least one seat is available."
+    },
+    {
+      "id": "llena",
+      "tipo": "resultado",
+      "nombre": "Show that the room is full",
+      "x": 170,
+      "y": 475
+    },
+    {
+      "id": "reservar",
+      "tipo": "resultado",
+      "nombre": "Confirm booking",
+      "x": 636,
+      "y": 475
+    }
+  ],
+  "conexiones": [
+    {
+      "id": "mirar",
+      "desde": "pedir",
+      "hasta": "cupo",
+      "etiqueta": "Check availability"
+    },
+    {
+      "id": "no",
+      "desde": "cupo",
+      "hasta": "llena",
+      "etiqueta": "No"
+    },
+    {
+      "id": "si",
+      "desde": "cupo",
+      "hasta": "reservar",
+      "etiqueta": "Yes"
+    }
+  ]
+}

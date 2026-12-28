@@ -1,0 +1,411 @@
+body:not(.con-documento) .workspace {
+  background-color: #fbfaff;
+  background-image: radial-gradient(#dcd5ee 1px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+body:not(.con-documento) .library {
+  width: min(524px, calc(100% - 28px));
+  padding: clamp(18px, 4vw, 30px);
+  border-radius: 20px;
+  box-shadow:
+    0 14px 50px #35265c10,
+    0 2px 6px #35265c07;
+}
+body:not(.con-documento) .ilustracion-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#errorApertura {
+  margin: 16px 0 12px;
+  border-left: 3px solid #b5522c;
+  padding: 10px 14px;
+  background: #fff5eb;
+  color: #692c19;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ilustracion-inicio svg {
+  max-width: 43%;
+}
+body:not(.con-documento) .marca-grande {
+  font-size: 56px;
+}
+body:not(.con-documento) .cabecera-lib h2 {
+  margin-top: 14px;
+}
+.bienvenida {
+  font-size: 0.96rem;
+  margin-bottom: 18px;
+}
+body.con-documento .ilustracion-inicio,
+body.con-documento #ejemploPedido :is(small, span:last-child) {
+  display: none;
+}
+body.con-documento #ejemploPedido {
+  padding: 8px 10px;
+  margin-top: 10px;
+  gap: 8px;
+}
+#ejemploPedido {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  gap: 13px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #f8f6ff;
+  border-radius: 12px;
+  border-color: #e1d9f4;
+  color: #553f95;
+}
+#ejemploPedido svg {
+  flex-shrink: 0;
+}
+#ejemploPedido small {
+  display: block;
+  color: #625878;
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+#ejemploPedido span:last-child {
+  margin-left: auto;
+  font:
+    1.36rem "Filum Manuscrita",
+    sans-serif;
+}
+#ejemploPedido:is(:hover, :focus-visible) {
+  background: #f0ebff;
+  border-color: #9e8ad4;
+}
+.entrada-rapida button {
+  min-height: 38px;
+}
+.library .nuevo-campo button,
+.library .nuevo-campo input {
+  min-height: 40px;
+  border-radius: 9px;
+}
+.library .nuevo-campo button {
+  background: #6449aa;
+  border-color: #6449aa;
+  color: #fff;
+}
+.library .nuevo-campo button:hover {
+  background: #523894;
+}
+#archivos button {
+  overflow-wrap: anywhere;
+}
+#preparandoMapa {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  width: min(330px, 85%);
+  display: grid;
+  justify-items: center;
+  color: #4e4364;
+  background: #fffefdcc;
+  border-radius: 18px;
+  text-align: center;
+  padding: 18px;
+  pointer-events: none;
+}
+#preparandoMapa h2 {
+  margin: 16px 0 8px;
+  font:
+    1.46rem/1.24 "Filum Manuscrita",
+    sans-serif;
+}
+#preparandoMapa p {
+  font-size: 0.94rem;
+  margin: 0 0 9px;
+  line-height: 1.48;
+}
+#preparandoMapa small {
+  color: #66569a;
+  line-height: 1.42;
+}
+#tiempoMapa {
+  margin-top: 14px;
+  padding: 4px 9px;
+  border-radius: 16px;
+  color: #625385;
+  background: #f0edfb;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+body[data-sin-archivo] .pista-guardado,
+body:not([data-sin-archivo]) .pista-guardar,
+.workspace:has(#preparandoMapa:not([hidden])) .pista,
+.workspace:has(.nodo) #preparandoMapa,
+.workspace:has(.scroll:not([data-modo="seleccion"])) #preparandoMapa {
+  display: none;
+}
+#estadoMapa[data-contable] {
+  position: relative;
+}
+#estadoMapa[data-contable]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: scaleX(var(--progreso));
+  transform-origin: left;
+  background: #8066ca;
+}
+@media (max-width: 520px) {
+  .library .nuevo-campo button,
+  .library .nuevo-campo input,
+  .entrada-rapida button {
+    min-height: 42px;
+  }
+  .entrada-rapida button {
+    flex: 1 1 110px;
+    padding: 6px;
+  }
+  #ejemploPedido {
+    padding: 10px;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .bienvenida {
+    margin-bottom: 14px;
+  }
+  body:not(.con-documento) .marca-grande {
+    font-size: 45px;
+  }
+  #archivos button {
+    min-height: 42px;
+  }
+}
+@media (max-width: 365px), (max-height: 700px) {
+  body:not(.con-documento) .library {
+    padding: 14px;
+  }
+  body:not(.con-documento) .cabecera-lib h2 {
+    font-size: 1.12rem;
+    margin-top: 5px;
+  }
+  body:not(.con-documento) .marca-grande {
+    font-size: 39px;
+  }
+  .bienvenida {
+    margin-bottom: 11px;
+    font-size: 0.89rem;
+  }
+  .nuevo-campo button {
+    width: 100%;
+  }
+  #ejemploPedido small {
+    font-size: 0.8rem;
+  }
+  #preparandoMapa {
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) .ilustracion-inicio .tinta-portada {
+    animation: trazar-portada 1s ease-in-out both;
+    stroke-dasharray: 1;
+  }
+  :root:not([data-reducir]) #ejemploPedido:is(:hover, :focus-visible) svg {
+    transform: rotate(-7deg);
+  }
+  :root:not([data-reducir]) #ejemploPedido span:last-child,
+  :root:not([data-reducir]) #ejemploPedido svg {
+    transition: transform 0.2s ease-out;
+  }
+  :root:not([data-reducir]) #ejemploPedido:is(:hover, :focus-visible) span:last-child {
+    transform: translateX(3px);
+  }
+  :root:not([data-reducir]) #preparandoMapa:not([data-pausa]) .tinta-portada {
+    animation: leer-portada 3.2s ease-in-out infinite;
+    stroke-dasharray: 0.14 0.86;
+  }
+  :root:not([data-reducir]) #estadoMapa[data-contable]::after {
+    transition: transform 0.35s cubic-bezier(0.18, 0.6, 0.27, 1);
+  }
+}
+@keyframes trazar-portada {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes leer-portada {
+  0% {
+    stroke-dashoffset: 0.14;
+    opacity: 0;
+  }
+  18%,
+  75% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: -0.86;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 365px), (max-height: 700px) {
+  body:not(.con-documento) #repo {
+    margin-top: 7px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  body:not(.con-documento) #archivos:not(:empty) {
+    margin-top: 5px;
+    padding: 0;
+  }
+  body:not(.con-documento) #tituloArchivos {
+    margin-top: 9px;
+  }
+  body:not(.con-documento) .boceto-pedido {
+    height: 45px;
+  }
+}
+:root:not([data-reducir]) .edge[data-recorrido]:not([data-sin-texto]) {
+  transition: none;
+}
+
+#recuperarDocumento:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.56rem 1.4rem;
+  background: #fff6df;
+  color: #724410;
+  border-bottom: 1px solid #f0dda9;
+  font-size: 0.93rem;
+}
+#explicacionGuardado {
+  overflow-wrap: anywhere;
+}
+#recuperarDocumento button {
+  color: #633a09;
+  font-weight: 600;
+  background: #fffcf4;
+  border-color: #e1c48d;
+  flex-shrink: 0;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+#recuperarDocumento button:hover {
+  background: #ffedbb;
+}
+#recuperarDocumento #cerrarRecuperacion {
+  margin-left: auto;
+  padding: 3px 9px;
+  min-width: 36px;
+  font-size: 1.2rem;
+  border: 0;
+  background: transparent;
+}
+#recuperarDocumento #cerrarRecuperacion:hover {
+  background: #fcebbb;
+}
+#errorCopia:empty {
+  display: none;
+}
+#errorCopia {
+  margin: 8px 0;
+  color: #8b2844;
+  line-height: 1.45;
+}
+#copiarDocumento:focus-within {
+  scroll-margin-block: 1rem;
+}
+@media (max-width: 640px) {
+  #recuperarDocumento:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    align-items: start;
+    padding: 7px 10px;
+    font-size: 0.89rem;
+  }
+  #cerrarRecuperacion {
+    grid-area: 1/2;
+  }
+  #copiarMiEdicion {
+    justify-self: start;
+    grid-area: 2/1;
+  }
+  .top:has(#save[data-estado="error"]) .acciones-documento {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) #recuperarDocumento:not([hidden]) {
+    animation: aviso-guardar 0.2s ease-out both;
+  }
+  :root:not([data-reducir]) #save[data-estado="listo"] {
+    animation: asentar-guardado 0.28s ease-out;
+  }
+}
+@keyframes aviso-guardar {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes asentar-guardado {
+  0% {
+    transform: scale(0.97);
+  }
+  58% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Una misma señal para el botón y el chat, incluso al explorar un mapa anterior. */
+#estadoMapa[data-ocupado=true] {position:relative;overflow:hidden;overflow-wrap:anywhere}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) #estadoMapa[data-ocupado=true]:not([data-contable])::after {
+    content:""; position:absolute; bottom:0; left:0; height:2px; width:36%;
+    background:linear-gradient(90deg,transparent,#8266c7,transparent);
+    animation:pulso-mapa 2.6s ease-in-out infinite;
+  }
+  :root:not([data-reducir]) #preparandoMapa:not([hidden], [data-pausa]) svg > path:nth-child(-n+4) {
+    animation:mapa-latido 3.2s ease-in-out infinite;
+  }
+  #preparandoMapa svg > path:nth-child(2) {animation-delay:.6s!important}
+  #preparandoMapa svg > path:nth-child(3) {animation-delay:1.2s!important}
+  #preparandoMapa svg > path:nth-child(4) {animation-delay:1.8s!important}
+}
+@keyframes pulso-mapa {from{transform:translateX(-105%)}to{transform:translateX(290%)}}
+@keyframes mapa-latido {0%,48%,100%{opacity:.42}24%{opacity:1}}
+
+#avisosCatalogo, #proyectoPizarras {
+  font-size: .85rem;
+  color: #564977;
+  line-height: 1.45;
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+}
+#avisosCatalogo {
+  background: #f6f4fd;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+#proyectoPizarras summary {cursor: pointer; padding-block: 7px;}
+#registrarPizarra {display: grid; gap: 7px; padding-block: 6px;}
+#registrarPizarra input {min-width: 0; flex: 1;}
+#registrarPizarra small {font-size: .8rem;}
+#registroPizarra {margin: 0;}
+@media (max-width: 500px) {
+  #registrarPizarra .nuevo-campo {flex-direction: column;}
+}

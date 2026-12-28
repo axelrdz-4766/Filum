@@ -1,0 +1,3 @@
+# El servidor incorpora los archivos literalmente y separa la cabecera de cada skill.
+skills/**/*.md text eol=lf
+skills/**/*.yaml text eol=lf

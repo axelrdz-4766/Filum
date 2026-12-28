@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-idioma="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Filum · Pizarra</title>
+    <link rel="stylesheet" href="/bundle/beta.css" />
+    <script type="module" src="/bundle/beta.js"></script>
+  </head>
+  <body>
+    <div class="cabecera-taller">
+    <header class="top">
+      <div class="identidad">
+        <button id="configuracion" type="button" title="Configuración" aria-label="Configuración" aria-controls="ajustes" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M10 2h4l.6 2.5 2 .9 2.2-1.3 2.8 3-1.4 2.1.7 1.8 2 .6-.1 3.5-2.4.5-1 1.8.9 2.1-3 2.2-1.8-1.6-1.9.6-.7 2H9.8l-.7-2.5-1.8-.8-2 1.1-2.9-3 1.5-2-.8-2L1 13V9.5l2.5-.5.9-1.9-1-1.8L6 3l2 1.5 1.3-.5z"/>
+            <circle cx="12" cy="12" r="3.6"/>
+          </svg>
+        </button>
+        <button id="inicioEscritorio" hidden>Inicio</button><span class="marca" aria-label="Filum">Filum</span
+        ><span class="separador"></span
+        ><button
+          id="menuArchivos"
+          type="button"
+          disabled
+          aria-expanded="true"
+          aria-controls="biblioteca"
+        >
+          Documentos <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <button type="button" id="inspeccionar" aria-pressed="false" hidden>Ver flujo</button>
+      <h1 id="titulo">Pizarras</h1>
+      <button type="button" id="agenteProyecto" aria-haspopup="dialog" aria-controls="conexionLocal" hidden></button>
+      <div class="acciones-documento">
+        <span id="entradaHistorial"></span>
+        <button id="verFlujoMapa" type="button" aria-label="Ver flujo de Actualizar mapa" title="Ver flujo de Actualizar mapa" hidden>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="7" y="2" width="6" height="5" rx="1"/><path d="M10 7v3H4v3m6-3h6v3"/>
+            <rect x="1" y="13" width="6" height="5" rx="1"/><rect x="13" y="13" width="6" height="5" rx="1"/>
+          </svg>
+          <span>Ver flujo de Actualizar mapa</span>
+        </button>
+        <button id="mapear" type="button">Mapear repo</button>
+        <button id="save" disabled>Guardar</button>
+      </div>
+    </header>
+    <div id="recuperarDocumento" role="region" aria-label="Resolver el guardado" hidden>
+      <span id="explicacionGuardado"></span>
+      <button type="button" id="copiarMiEdicion">Guardar una copia</button>
+      <button type="button" id="cerrarRecuperacion" aria-label="Ocultar aviso de guardado">×</button>
+    </div>
+    <div id="estadoMapa" role="status" aria-atomic="true"></div>
+    <div id="cambiosMapa" hidden>
+      <span role="status"></span><button>Ver cambios</button>
+      <button aria-label="Ocultar comparación">×</button>
+    </div>
+    <dialog id="detalleCambiosMapa" aria-labelledby="tituloCambiosMapa">
+      <form method="dialog"><h2 id="tituloCambiosMapa">Cambios en el mapa</h2><button>Cerrar</button></form>
+      <section></section>
+    </dialog>
+    </div>
+    <div id="destinosInspeccion"></div>
+    <main class="workspace">
+      <section class="library" id="biblioteca" aria-labelledby="libTitulo">
+        <div class="cabecera-lib">
+          <div class="ilustracion-inicio">
+          <span class="marca marca-grande" aria-hidden="true">Filum</span>
+          <svg class="boceto-pedido" width="150" height="62" viewBox="0 0 150 62" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 19l28 1-1 25-27-1z" fill="#eee8ff"/>
+  <path d="M62 12l21 20-21 19-21-20z" fill="#ffebc7"/>
+  <path d="M117 4l28 1 .5 19-28-1z" fill="#d6f5e6"/>
+  <path d="M117 38l28 1 .5 19-28-1z" fill="#eae5ff"/>
+  <g stroke="#4a4060" stroke-width="1.6">
+    <path d="M2 19q11 1 29 0l-.5 26L3 44 2 20m29 11 11-.4-4-3m4 3-4 3m4-3L62 12l21 20L62 51 42 31"/>
+    <path d="M118 4l27 1 .5 19-28-1 1-18m-1 33 28 1 .5 19-28-1-.5-19m-33-6c18 0 12-18 30-18l-5-4m5 4-5 4M84 32c18 0 12 16 30 16l-5-4m5 4-5 4"/>
+    <path d="M127 13l3 4 6-8M58 28c0-6 11-5 8 1-1 2-4 2-4 5m0 5v.5M136 51c2-10-11-10-10 0l-3-3m3 3 4-2M10 32l13-1M16 26l1 11"/>
+  </g>
+  <path class="tinta-portada" d="M32 31L42 31 62 12 83 32C101 32 96 14 114 14" stroke="#7853d0" stroke-width="3" pathLength="1"/>
+</svg>
+          </div>
+          <h2 id="libTitulo">Abrir un lienzo</h2>
+          <p class="bienvenida">Diseña un flujo o explora cómo funciona tu proyecto.</p>
+        </div>
+        <p id="cargandoCarpeta" role="status">Abriendo carpeta…</p>
+        <p id="errorApertura" role="alert" hidden></p>
+        <button type="button" id="reintentarApertura" hidden>Reintentar</button>
+        <div id="contenidoBiblioteca" hidden>
+        <form id="nuevo">
+          <label for="nombre">Nuevo documento</label>
+          <div class="nuevo-campo">
+            <input
+              id="nombre"
+              placeholder="mi-diagrama.filum"
+              autocomplete="off"
+              required
+            /><button>Crear documento</button>
+          </div>
+        </form>
+        <div class="entrada-rapida">
+          <button type="button" id="explorarCarpeta" hidden>Explorar esta carpeta</button>
+          <button type="button" id="sesionLibre">Dibujar sin guardar</button>
+        </div>
+        <button type="button" id="ejemploPedido" aria-label="Probar un ejemplo">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7m-9 4v10m-4-16 9 4v4"/></svg>
+          <span><b>Probar un ejemplo</b><small>¿Qué pasa si falta la dirección de un pedido?</small></span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <h3 id="tituloArchivos" hidden>En esta carpeta</h3>
+        <nav id="archivos" aria-label="Archivos guardados"></nav>
+        <div id="avisosCatalogo" role="status" hidden></div>
+        <details id="proyectoPizarras" hidden>
+          <summary>Añadir pizarra de otra carpeta</summary>
+          <form id="registrarPizarra">
+            <label for="rutaRegistrada">Ruta dentro del proyecto</label>
+            <div class="nuevo-campo">
+              <input id="rutaRegistrada" required placeholder="diseños/pagos.filum" autocomplete="off"/>
+              <button>Añadir al proyecto</button>
+            </div>
+            <small>Guarda la ruta en .filum/proyecto.json. El dibujo se queda en su carpeta.</small>
+            <p id="registroPizarra" role="status"></p>
+          </form>
+        </details>
+        <form id="copiarDocumento" hidden>
+          <label for="nombreCopia">Nombre de la copia</label>
+          <div class="nuevo-campo">
+            <input id="nombreCopia" placeholder="mi-copia.filum" autocomplete="off" aria-describedby="errorCopia" required />
+            <button>Guardar como…</button>
+          </div>
+          <p id="errorCopia" role="alert"></p>
+        </form>
+        <button id="vaciarDocumento" type="button" hidden>Vaciar documento</button>
+        <button id="importar" hidden>Importar pizarra anterior</button>
+        <p id="repo" title="Carpeta abierta"></p>
+        </div>
+      </section>
+      <div id="espacio"></div>
+      <div id="preparandoMapa" hidden>
+        <svg class="boceto-pedido" width="150" height="62" viewBox="0 0 150 62" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 19l28 1-1 25-27-1z" fill="#eee8ff"/>
+  <path d="M62 12l21 20-21 19-21-20z" fill="#ffebc7"/>
+  <path d="M117 4l28 1 .5 19-28-1z" fill="#d6f5e6"/>
+  <path d="M117 38l28 1 .5 19-28-1z" fill="#eae5ff"/>
+  <g stroke="#4a4060" stroke-width="1.6">
+    <path d="M2 19q11 1 29 0l-.5 26L3 44 2 20m29 11 11-.4-4-3m4 3-4 3m4-3L62 12l21 20L62 51 42 31"/>
+    <path d="M118 4l27 1 .5 19-28-1 1-18m-1 33 28 1 .5 19-28-1-.5-19m-33-6c18 0 12-18 30-18l-5-4m5 4-5 4M84 32c18 0 12 16 30 16l-5-4m5 4-5 4"/>
+    <path d="M127 13l3 4 6-8M58 28c0-6 11-5 8 1-1 2-4 2-4 5m0 5v.5M136 51c2-10-11-10-10 0l-3-3m3 3 4-2M10 32l13-1M16 26l1 11"/>
+  </g>
+  <path class="tinta-portada" d="M32 31L42 31 62 12 83 32C101 32 96 14 114 14" stroke="#7853d0" stroke-width="3" pathLength="1"/>
+</svg>
+        <h2>Preparando la portada</h2>
+        <p>Se está leyendo el proyecto. Cuando aparezcan las primeras acciones podrás explorarlas.</p>
+        <small class="pista-guardar">Guarda este documento para poder retomar el mapa si cierras la ventana.</small>
+        <small class="pista-guardado">Guarda los avances a medida que aparezcan.</small>
+        <span aria-hidden="true" id="tiempoMapa"></span>
+      </div>
+    </main>
+    <footer class="pie">
+      <span class="branch" id="rama"></span
+      ><button id="modoActivo" aria-controls="ajustes" hidden></button><span id="estadoBeta" role="status"></span
+      ><span id="actividadEjecucion" role="status"></span><span id="compartido"></span>
+      <button id="estadoMcp" aria-controls="conexionLocal">MCP local</button>
+    </footer>
+    <dialog id="cierrePizarra" aria-labelledby="tituloCierre" aria-describedby="mensajeCierre">
+      <h2 id="tituloCierre">¿Guardar antes de cerrar?</h2>
+      <p id="mensajeCierre">Hay cambios sin guardar en <strong id="nombreAlCerrar"></strong>.</p>
+      <div>
+        <button id="seguirEditando" autofocus>Seguir editando</button>
+        <button id="descartarYCerrar">Descartar y cerrar</button>
+        <button id="guardarYCerrar">Guardar y cerrar</button>
+      </div>
+    </dialog>
+    <dialog id="ajustes" aria-labelledby="tituloAjustes"></dialog>
+    <dialog id="conexionLocal" aria-label="Conexión por MCP">
+      <form method="dialog" class="cabecera-chat"><h2>Conectar un chat</h2><button>Cerrar</button></form>
+      <div id="clientesMcp"></div>
+      <p id="actividadMcp"></p>
+      <details>
+        <summary>Más opciones</summary>
+        <strong>Dirección permanente</strong>
+        <p id="comoConectar"></p>
+        <label class="movimiento"><input type="checkbox" id="reducirMovimiento"/> Reducir movimiento en esta pizarra</label>
+      </details>
+    </dialog>
+  </body>
+</html>

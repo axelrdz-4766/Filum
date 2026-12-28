@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "filum",
+            "tool": "turno_filum",
+            "input": { "evento": "mensaje", "turno": "${turn_id}" },
+            "onFailure": "block",
+            "timeout": 6,
+            "statusMessage": "Consultando la pizarra de Filum"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "filum",
+            "tool": "turno_filum",
+            "input": {
+              "evento": "herramienta",
+              "turno": "${turn_id}",
+              "herramienta": "${tool_name}"
+            },
+            "onFailure": "block",
+            "timeout": 6,
+            "statusMessage": "Comprobando el canal de Filum"
+          }
+        ]
+      }
+    ]
+  }
+}

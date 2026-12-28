@@ -1,0 +1,62 @@
+Filum Sustainable Use License
+Version 1.0
+SPDX-License-Identifier: LicenseRef-Filum-Sustainable-Use-1.0
+
+Copyright (c) 2026 Axel Rodriguez
+
+1. Scope
+
+This license applies to the original Filum code, documentation and assets
+made available under these terms by their rights holders ("Filum").
+It covers all or part of Filum, including those parts in modified versions.
+Third-party works remain under their respective licenses. In particular,
+the bundled Floorplan sources retain their MIT license. Nothing here
+restricts rights you already hold under a separate license.
+
+2. Permission
+
+If you accept and comply with these terms, the rights holders give you a
+worldwide, royalty-free, non-exclusive right to run, study, copy and modify
+Filum for personal, noncommercial or internal business use. Internal use
+includes use by employees and contractors on your behalf.
+
+You may use Filum as a tool to build and maintain commercial products, to
+perform paid client work and to deliver software to customers. You may
+charge for training, consulting, setup or support for a customer's own use
+of Filum. These permissions do not include selling Filum or paid access
+to its functionality.
+
+You keep your rights in your projects, diagrams and outputs. These terms
+do not apply to them merely because you used Filum to create them. If an
+output incorporates Filum code or assets, those parts remain covered.
+
+3. Sharing and commercial distribution
+
+You may share copies, including modified versions, free of charge for
+noncommercial purposes. Include this license, preserve copyright and
+attribution notices, and clearly identify any modifications. You may not
+imply endorsement by the rights holders. No trademark rights are granted.
+
+Separate written permission from the rights holders is required to sell,
+rent, commercially distribute or sublicense Filum, offer it as a paid
+hosted or managed service, or provide its functionality to third parties
+as part of a commercial product or service. This applies even if access
+is bundled with another purchase, offered under a different brand or
+provided through a modified version. The paid work permitted in section 2
+remains allowed when the customer receives the work product or support
+rather than commercial access to Filum itself.
+
+4. Duration
+
+All rights not expressly granted are reserved. Your permission ends
+automatically if you breach these terms. If you remedy your first breach
+within 30 days of written notice from a rights holder, your permission
+is restored retroactively. A later breach ends it permanently.
+
+5. Warranty and liability
+
+To the extent permitted by applicable law, Filum is supplied as is.
+The rights holders disclaim warranties, including fitness for a particular
+purpose, merchantability and noninfringement. They accept no liability for
+loss or damage arising from the use, distribution or inability to use
+Filum. Mandatory rights under applicable law remain unaffected.

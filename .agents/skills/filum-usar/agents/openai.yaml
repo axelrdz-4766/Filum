@@ -1,0 +1,4 @@
+interface:
+  display_name: "Filum"
+  short_description: "Follow a flow · Recorre una pizarra por MCP"
+  default_prompt: "Use $filum-usar to explain my selection via MCP. Follow contexto.idioma. Explica el paso seleccionado en el idioma de la pizarra."

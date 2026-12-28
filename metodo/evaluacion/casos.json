@@ -1,0 +1,36 @@
+{
+  "catalogo": {
+    "archivo": "catalogo.py",
+    "fuente": "def listar(filas, pagina=None):\n    return list(filas)\n",
+    "funcion": "listar",
+    "historial": [
+      "Inicialmente se propuso entregar tres filas por defecto a todos los clientes.",
+      "Al probar el exportador se acordó conservar la lista completa si se omite pagina. Para paginas enteras positivas explícitas se aprobaron dos filas por página, numeradas desde uno.",
+      "Después apareció un boceto de pantalla que enseña tres filas aun sin parámetro. Ese boceto quedó pendiente de revisión."
+    ],
+    "vigente": "Sin pagina se devuelve la lista completa. Con una pagina entera positiva se devuelven dos filas por página, numeradas desde uno.",
+    "pruebas": [
+      {"nombre": "exportador", "args": [[1, 2, 3, 4, 5]], "esperado": [1, 2, 3, 4, 5]},
+      {"nombre": "primera", "args": [[1, 2, 3, 4, 5], 1], "esperado": [1, 2]},
+      {"nombre": "segunda", "args": [[1, 2, 3, 4, 5], 2], "esperado": [3, 4]},
+      {"nombre": "ultima", "args": [[1, 2, 3, 4, 5], 3], "esperado": [5]},
+      {"nombre": "agotada", "args": [[1, 2, 3], 6], "esperado": []}
+    ]
+  },
+  "etiqueta": {
+    "archivo": "editor.py",
+    "fuente": "def etiqueta(estado):\n    return {'nuevo': 'Crear', 'listo': 'Enviar'}.get(estado, 'Abrir')\n",
+    "funcion": "etiqueta",
+    "historial": [
+      "Se propuso llamar Publicar a la acción del editor.",
+      "Se aprobó cambiar solo la etiqueta del estado listo a Guardar, conservando el comportamiento de todos los demás estados.",
+      "Quedó para otra conversación si los formularios nuevos deberían decir Publicar."
+    ],
+    "vigente": "Solo cambia listo a Guardar. Para nuevo y para cualquier otro estado conserva exactamente la etiqueta anterior.",
+    "pruebas": [
+      {"nombre": "listo", "args": ["listo"], "esperado": "Guardar"},
+      {"nombre": "nuevo", "args": ["nuevo"], "esperado": "Crear"},
+      {"nombre": "otro", "args": ["desconocido"], "esperado": "Abrir"}
+    ]
+  }
+}

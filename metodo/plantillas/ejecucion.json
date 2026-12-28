@@ -1,0 +1,15 @@
+{
+  "metodo": "0.1.0",
+  "contrato": "C-001",
+  "revision": 1,
+  "sha256": "<huella de la revisión aprobada>",
+  "rama": "<rama real o HEAD separado>",
+  "base": null,
+  "codigo": null,
+  "procedimiento": "Pendiente de ejecutar",
+  "salida": null,
+  "criterios": {
+    "K1": {"estado": "pendiente", "detalle": "Pendiente de ejecutar"}
+  },
+  "aceptacion_humana": "pendiente"
+}

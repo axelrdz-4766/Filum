@@ -1,0 +1,69 @@
+{
+  "formato": 3,
+  "id": "legado",
+  "pasos": [],
+  "conexiones": [],
+  "mapa": {
+    "acciones": {
+      "abrir-documento": {
+        "certeza": "observado",
+        "conexiones": [],
+        "consumidores_base": [
+          "src/main.rs",
+          "web/compartir.ts",
+          "web/editor.tsx",
+          "web/geometria.ts",
+          "web/intervencion.ts",
+          "web/lapiz.tsx"
+        ],
+        "decisiones": [
+          "La ruta debe ser un nombre .filum no oculto dentro del repositorio; comprueba la rama después de leer.",
+          "La interfaz pide confirmación si hay cambios sin guardar antes de cambiar de documento."
+        ],
+        "entrada": "POST /api/documentos/abrir con nombre y rama.",
+        "fuentes": [
+          {
+            "huella": "04f1fe71c835043a68e3f39025be813d392b582b72d80824bcc202d721c106c1",
+            "linea": 151,
+            "rol": "responsable",
+            "ruta": "src/documentos.rs",
+            "simbolo": "ruta"
+          },
+          {
+            "huella": "04f1fe71c835043a68e3f39025be813d392b582b72d80824bcc202d721c106c1",
+            "linea": 220,
+            "rol": "responsable",
+            "ruta": "src/documentos.rs",
+            "simbolo": "abrir"
+          },
+          {
+            "huella": "a8eeda13bf30d66a526788a297049ca9b7f8e8e95b6485e21259384c7fbdbb65",
+            "linea": 154,
+            "rol": "consumidor",
+            "ruta": "web/beta.ts",
+            "simbolo": "abrirDocumento"
+          }
+        ],
+        "id": "abrir-documento",
+        "motivo": "",
+        "nombre": "Abrir un documento",
+        "resultado": "Devuelve el documento validado y el texto original como base para detectar cambios posteriores.",
+        "subacciones": []
+      }
+    },
+    "agrupaciones": {},
+    "cobertura": {},
+    "entradas": {},
+    "origen": {
+      "commit": "3333333333333333333333333333333333333333",
+      "rama": "main",
+      "locales": [],
+      "omitidos": {}
+    },
+    "pendientes": [],
+    "raices": [
+      "abrir-documento"
+    ],
+    "version": "bd36cb8847aa1b63ee719c4a5d921a2e38076448d33f4753d29df62b0ebb28c1"
+  }
+}

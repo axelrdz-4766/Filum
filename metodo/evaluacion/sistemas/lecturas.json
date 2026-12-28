@@ -1,0 +1,1769 @@
+[
+  {
+    "id": "r1-A1-A",
+    "ms": 13165,
+    "uso": {
+      "entrada": 62809,
+      "cache": 57986,
+      "salida": 403
+    },
+    "prompt": "34c13a5ddccd01100031d1017466ac7ccdcb51a3c8bb0c41bff3ac0ddcce13e0",
+    "respuesta": "87dedff4308b8b9ab4e9d9f5e230939bfac2ca62f51121ca3ca48a3feb47f5fa",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"atención\"",
+        "huella": "22842577cc5c2e81f9e6502243455b2daacc4a50b6a6ec330b7a026b3a532b2e"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"por corregir\")",
+        "huella": "0dc8a18ac38bd41c60532b311379bba20cf6f04b8ac8fb26fd202140a1af6e05"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (via === \"ruta\" && !direccion)",
+        "huella": "ec876a44c4278f684352bbdee0b8c3fae12996bbea9091a49031d2789eb3d0a1"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta dirección",
+      "bandeja": "atención",
+      "estado": "por corregir",
+      "unidades": 1,
+      "destino": null,
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 16,
+        "codigo": "  if (s.estado === \"por corregir\") return registrar(s, { via: s.via, direccion });"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 26,
+        "codigo": "  if ([\"falta dirección\", \"esperar\", \"cancelado\"].includes(resultado)) return \"atención\";"
+      },
+      "explicacion": "La persona vuelve a atención y debe introducir una dirección válida para continuar con el pedido."
+    }
+  },
+  {
+    "id": "r1-A1-B",
+    "ms": 16031,
+    "uso": {
+      "entrada": 92594,
+      "cache": 86260,
+      "salida": 500
+    },
+    "prompt": "44754fdd83d4c9ae2993720f7ef631ea6b5f65255312b4975e94c3a09f1416aa",
+    "respuesta": "471f259d0cca8b84ffc1c6b674da256dec244b6e1387cdcb8e0c02917f320bdd",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "corregir",
+        "huella": "c12b518de0711e5c86b27f6c9104f95e2fb35594087ffbb6dae5cff5f0f53818"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"atención\"",
+        "huella": "22842577cc5c2e81f9e6502243455b2daacc4a50b6a6ec330b7a026b3a532b2e"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"por corregir\")",
+        "huella": "0dc8a18ac38bd41c60532b311379bba20cf6f04b8ac8fb26fd202140a1af6e05"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta dirección",
+      "bandeja": "atención",
+      "estado": "por corregir",
+      "unidades": 1,
+      "destino": null,
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 16,
+        "codigo": "  if (s.estado === \"por corregir\") return registrar(s, { via: s.via, direccion });"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 26,
+        "codigo": "  if ([\"falta dirección\", \"esperar\", \"cancelado\"].includes(resultado)) return \"atención\";"
+      },
+      "explicacion": "La persona vuelve a recibir el aviso de que falta la dirección y debe introducir una válida para continuar con el pedido."
+    }
+  },
+  {
+    "id": "r1-B1-B",
+    "ms": 17279,
+    "uso": {
+      "entrada": 93146,
+      "cache": 86714,
+      "salida": 535
+    },
+    "prompt": "e2e0629787e6344d99f59f632b7329b8d5c0ffc3423715c4a32c90d665a6d288",
+    "respuesta": "be7bad4572859bca7ec922e6f5aa853956246d20385cfc15d794ef6d4677954c",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "reponer",
+        "huella": "550f6d5613fbb0eef192c3b5207d2a48808448a0fc0e49b8ed6f1ac327f13ab6"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";",
+        "huella": "82d08b23be380c457e013cefdc9423fe075b0abef93e300e195aba06b795ce19"
+      }
+    ],
+    "contenido": {
+      "resultado": "separado",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 16,
+        "codigo": "  return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La única unidad repuesta se reserva automáticamente para la persona que esperaba y queda separada para su recogida en sucursal."
+    }
+  },
+  {
+    "id": "r1-B1-A",
+    "ms": 15502,
+    "uso": {
+      "entrada": 74471,
+      "cache": 70054,
+      "salida": 402
+    },
+    "prompt": "db6b2e89c18db1ae28bd5f19ffadc118d3fffbbcdb32a319fc34c7525b50b189",
+    "respuesta": "4e17e969685070cfc4be0984a2f56aafb668656165266732e57860c5e9974d68",
+    "lecturas": [
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "\"reimprimir\", \"falta rótulo\", \"separado\"",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "return s.estado === \"en espera\"",
+        "huella": "82d08b23be380c457e013cefdc9423fe075b0abef93e300e195aba06b795ce19"
+      }
+    ],
+    "contenido": {
+      "resultado": "separado",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 16,
+        "codigo": "  return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La única unidad repuesta se reserva automáticamente para la persona que esperaba su pedido en la sucursal."
+    }
+  },
+  {
+    "id": "r1-C1-A",
+    "ms": 12792,
+    "uso": {
+      "entrada": 74964,
+      "cache": 70263,
+      "salida": 398
+    },
+    "prompt": "7773741f5bcdc6514752f0859e53fe93824cc351a7d0833fe9617724eca39346",
+    "respuesta": "782630c5dba6935c4cbbbd4d59d470573b3f847de02d7ea3135ce2a162e9384e",
+    "lecturas": [
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "falta rótulo",
+        "huella": "a2cf62df20baa2573a0e7413bb5fd72a0881622a404f99c2264cfc425664c7ca"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta rótulo",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "Dos",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 10,
+        "codigo": "  if (!s.rotulo || s.rotulo !== s.destino) return \"falta rótulo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona deberá esperar a que el almacén imprima el rótulo con la nueva dirección para que se pueda despachar su paquete."
+    }
+  },
+  {
+    "id": "r1-C1-B",
+    "ms": 17880,
+    "uso": {
+      "entrada": 93347,
+      "cache": 86881,
+      "salida": 536
+    },
+    "prompt": "a549908c3e63725d11f5bedf7d2bd20f02391266a579e1e6517724326ede3e73",
+    "respuesta": "93b6cdfe50e421cb88c985d3da220816d2f8d14dad7e48fe45d338c0707a04b2",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "despachar",
+        "huella": "3c0236c8505b5e0c5fb2469c88170c40a71572724a59afa97228d4e685631e96"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (!s.rotulo || s.rotulo !== s.destino)",
+        "huella": "831f2037cf1c426a1cde97b76df23f8904a97bfa15b6aaf4a2369b721f7cfaa2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado))",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta rótulo",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "Dos",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 10,
+        "codigo": "  if (!s.rotulo || s.rotulo !== s.destino) return \"falta rótulo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona debe esperar a que se imprima un nuevo rótulo con la dirección corregida antes de que salga su paquete."
+    }
+  },
+  {
+    "id": "r1-A2-B",
+    "ms": 18529,
+    "uso": {
+      "entrada": 92532,
+      "cache": 85962,
+      "salida": 638
+    },
+    "prompt": "eb88296fd4d4143a9ff84624967edccccabf82c1fe88e61dce010b297e5b34f0",
+    "respuesta": "881ff194a1893f3fc88f869624db05f72b05224055066b9f3e7d46f21de867a2",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "corregir reservar rotulo bandeja",
+        "huella": "5c700db4f98dd93ff20d6e71064d821b352576d31afb589ba9033d12e0461b26"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "corregir",
+        "huella": "c12b518de0711e5c86b27f6c9104f95e2fb35594087ffbb6dae5cff5f0f53818"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"reservado\") {",
+        "huella": "39bc55d8984777c9f5ff3ebb1db37f1cf3f9cb1aee1f87a629437c31c757316c"
+      }
+    ],
+    "contenido": {
+      "resultado": "reimprimir",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "Pino 5",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 21,
+        "codigo": "  if (s.estado === \"reservado\") {"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona conserva su pedido reservado, pero se invalida el rótulo anterior y debe imprimirse uno con la nueva dirección antes del despacho."
+    }
+  },
+  {
+    "id": "r1-A2-A",
+    "ms": 13988,
+    "uso": {
+      "entrada": 62920,
+      "cache": 58072,
+      "salida": 422
+    },
+    "prompt": "10e53f930247643b529440bd586acc2cbc42c88f3e45b2879d7add6a4a3235b9",
+    "respuesta": "5ae2cdc3e8c70d5af3467150bfba72d06ad9bab6a74ba2f6cd0339c30bca686f",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"reservado\") {",
+        "huella": "39bc55d8984777c9f5ff3ebb1db37f1cf3f9cb1aee1f87a629437c31c757316c"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      }
+    ],
+    "contenido": {
+      "resultado": "reimprimir",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "Pino 5",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 21,
+        "codigo": "  if (s.estado === \"reservado\") {"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona conserva su reserva, pero el rótulo anterior se invalida y debe imprimirse uno con la nueva dirección antes del envío."
+    }
+  },
+  {
+    "id": "r1-B2-A",
+    "ms": 13118,
+    "uso": {
+      "entrada": 62884,
+      "cache": 58066,
+      "salida": 394
+    },
+    "prompt": "283d9dbb8b5d7a9480f317eeedaecdc62683110ed95e9643b6f83fd59bfdbde4",
+    "respuesta": "e53a6f135950031caea5448d299fc4304e6a768f90a2414a716274f37fd19d0e",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"registro\";",
+        "huella": "6088306b564261e3044cfbc1f4732643752b4b69700bff79c239db5dd2375292"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";",
+        "huella": "48165c218d6214ceff247b548365ef74fb9a0449579d21dce2cc50edf8fad29f"
+      }
+    ],
+    "contenido": {
+      "resultado": "cerrado",
+      "bandeja": "registro",
+      "estado": "cancelado",
+      "unidades": 2,
+      "destino": "Sauce 8",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 20,
+        "codigo": "  if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 30,
+        "codigo": "  return \"registro\";"
+      },
+      "explicacion": "La persona recibe el resultado «cerrado» en la bandeja de registro porque el pedido ya está cancelado y el almacén conserva sus 2 unidades."
+    }
+  },
+  {
+    "id": "r1-B2-B",
+    "ms": 15760,
+    "uso": {
+      "entrada": 78151,
+      "cache": 72161,
+      "salida": 511
+    },
+    "prompt": "c694394052fce259a67b5d0d882c2c517ebc0927e1aa083db529c3c962557223",
+    "respuesta": "0d4591110de9767741937bda1490d66c965cf47be5a006f343ebb272afd3aa20",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "cancelar",
+        "huella": "8d862c51712cca0c9532962c935b2b64b6b26faa4d2bcf41dc59d60920851d90"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"registro\";",
+        "huella": "6088306b564261e3044cfbc1f4732643752b4b69700bff79c239db5dd2375292"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";",
+        "huella": "48165c218d6214ceff247b548365ef74fb9a0449579d21dce2cc50edf8fad29f"
+      }
+    ],
+    "contenido": {
+      "resultado": "cerrado",
+      "bandeja": "registro",
+      "estado": "cancelado",
+      "unidades": 2,
+      "destino": "Sauce 8",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 20,
+        "codigo": "  if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 30,
+        "codigo": "  return \"registro\";"
+      },
+      "explicacion": "La persona recibe el resultado «cerrado» en la bandeja de registro y el almacén conserva sus dos unidades."
+    }
+  },
+  {
+    "id": "r1-C2-B",
+    "ms": 16346,
+    "uso": {
+      "entrada": 93327,
+      "cache": 86882,
+      "salida": 506
+    },
+    "prompt": "50006b46cd681efc39da04b3c272600efdc8a738f257c1f13254b6f25c3607ba",
+    "respuesta": "86a5237cf26dc7c5f47caaa0885115dae28800d24a72b6460dd2471428ef7cc3",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "entregar",
+        "huella": "9cee4b5d18806b40e5343788ea2c87420df16166fe79b89ff0be92807676fe6a"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"revisar recibo\", \"esperar visita\"].includes(resultado))",
+        "huella": "93336ae06017ddb6c6444b744fc6bd174f79a6ffbbdd44980040b8f57e41b4ef"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (local && comprobante !== s.folio)",
+        "huella": "818b08cfc2bc3888e162fa67868672be40af40d476d7382d1c8c0c55dbc53db0"
+      }
+    ],
+    "contenido": {
+      "resultado": "revisar recibo",
+      "bandeja": "mostrador",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 18,
+        "codigo": "  if (local && comprobante !== s.folio) return \"revisar recibo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 28,
+        "codigo": "  if ([\"revisar recibo\", \"esperar visita\"].includes(resultado)) return \"mostrador\";"
+      },
+      "explicacion": "El personal de mostrador debe revisar el comprobante y el paquete permanece reservado sin entregarse a la persona."
+    }
+  },
+  {
+    "id": "r1-C2-A",
+    "ms": 14567,
+    "uso": {
+      "entrada": 62900,
+      "cache": 58071,
+      "salida": 440
+    },
+    "prompt": "e7fd29320c7628680a7aad89db5885a93477abb0caa65a26983f2503ffc5b711",
+    "respuesta": "717f9ebf372b38e1c940f98dfada78546f7127dbedc2ebf7b61a04da33864737",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"revisar recibo\", \"esperar visita\"].includes(resultado))",
+        "huella": "93336ae06017ddb6c6444b744fc6bd174f79a6ffbbdd44980040b8f57e41b4ef"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (local && comprobante !== s.folio)",
+        "huella": "818b08cfc2bc3888e162fa67868672be40af40d476d7382d1c8c0c55dbc53db0"
+      }
+    ],
+    "contenido": {
+      "resultado": "revisar recibo",
+      "bandeja": "mostrador",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 18,
+        "codigo": "  if (local && comprobante !== s.folio) return \"revisar recibo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 28,
+        "codigo": "  if ([\"revisar recibo\", \"esperar visita\"].includes(resultado)) return \"mostrador\";"
+      },
+      "explicacion": "La persona debe acudir al mostrador para que revisen su comprobante y el paquete permanece reservado."
+    }
+  },
+  {
+    "id": "r2-C2-A",
+    "ms": 12434,
+    "uso": {
+      "entrada": 62836,
+      "cache": 58039,
+      "salida": 407
+    },
+    "prompt": "e7fd29320c7628680a7aad89db5885a93477abb0caa65a26983f2503ffc5b711",
+    "respuesta": "b746273e79944844970f0552f8f91e0ff23a8b937e2335e1275a4e2f6e0720ae",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"revisar recibo\", \"esperar visita\"].includes(resultado))",
+        "huella": "93336ae06017ddb6c6444b744fc6bd174f79a6ffbbdd44980040b8f57e41b4ef"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (local && comprobante !== s.folio)",
+        "huella": "818b08cfc2bc3888e162fa67868672be40af40d476d7382d1c8c0c55dbc53db0"
+      }
+    ],
+    "contenido": {
+      "resultado": "revisar recibo",
+      "bandeja": "mostrador",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 18,
+        "codigo": "  if (local && comprobante !== s.folio) return \"revisar recibo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 28,
+        "codigo": "  if ([\"revisar recibo\", \"esperar visita\"].includes(resultado)) return \"mostrador\";"
+      },
+      "explicacion": "El personal de mostrador debe revisar el comprobante y el paquete permanece reservado sin entregarse."
+    }
+  },
+  {
+    "id": "r2-C2-B",
+    "ms": 15438,
+    "uso": {
+      "entrada": 93192,
+      "cache": 86848,
+      "salida": 463
+    },
+    "prompt": "50006b46cd681efc39da04b3c272600efdc8a738f257c1f13254b6f25c3607ba",
+    "respuesta": "64816024808fd1a61beaf45fafc2ee7301189a9220850e144bfedc6630ea001f",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "entregar",
+        "huella": "9cee4b5d18806b40e5343788ea2c87420df16166fe79b89ff0be92807676fe6a"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "revisar recibo",
+        "huella": "0aae70628b1158e22606f35de38fe9c13546936c599b2aa09b5316a9a0500548"
+      }
+    ],
+    "contenido": {
+      "resultado": "revisar recibo",
+      "bandeja": "mostrador",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 18,
+        "codigo": "  if (local && comprobante !== s.folio) return \"revisar recibo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 28,
+        "codigo": "  if ([\"revisar recibo\", \"esperar visita\"].includes(resultado)) return \"mostrador\";"
+      },
+      "explicacion": "El personal de mostrador debe revisar el comprobante equivocado y el paquete permanece reservado sin entregarse."
+    }
+  },
+  {
+    "id": "r2-B2-B",
+    "ms": 14404,
+    "uso": {
+      "entrada": 78836,
+      "cache": 72826,
+      "salida": 443
+    },
+    "prompt": "c694394052fce259a67b5d0d882c2c517ebc0927e1aa083db529c3c962557223",
+    "respuesta": "3de1d089a25d8c68af383100cbf65605a8beec3ea85e408ec9f5b912554ded96",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "cancelar",
+        "huella": "8d862c51712cca0c9532962c935b2b64b6b26faa4d2bcf41dc59d60920851d90"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"registro\"",
+        "huella": "6088306b564261e3044cfbc1f4732643752b4b69700bff79c239db5dd2375292"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"cerrado\"",
+        "huella": "48165c218d6214ceff247b548365ef74fb9a0449579d21dce2cc50edf8fad29f"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      }
+    ],
+    "contenido": {
+      "resultado": "cerrado",
+      "bandeja": "registro",
+      "estado": "cancelado",
+      "unidades": 2,
+      "destino": "Sauce 8",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 20,
+        "codigo": "  if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 30,
+        "codigo": "  return \"registro\";"
+      },
+      "explicacion": "La persona recibe el resultado «cerrado» en la bandeja de registro porque el pedido ya está cancelado y el almacén conserva sus dos unidades."
+    }
+  },
+  {
+    "id": "r2-B2-A",
+    "ms": 14158,
+    "uso": {
+      "entrada": 77921,
+      "cache": 72833,
+      "salida": 395
+    },
+    "prompt": "283d9dbb8b5d7a9480f317eeedaecdc62683110ed95e9643b6f83fd59bfdbde4",
+    "respuesta": "d211ba27d40e68fdee4b007d40cdb67d74d7ff4ff834d5ceafb4016ff3619781",
+    "lecturas": [
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"registro\";",
+        "huella": "6088306b564261e3044cfbc1f4732643752b4b69700bff79c239db5dd2375292"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";",
+        "huella": "48165c218d6214ceff247b548365ef74fb9a0449579d21dce2cc50edf8fad29f"
+      }
+    ],
+    "contenido": {
+      "resultado": "cerrado",
+      "bandeja": "registro",
+      "estado": "cancelado",
+      "unidades": 2,
+      "destino": "Sauce 8",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 20,
+        "codigo": "  if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 30,
+        "codigo": "  return \"registro\";"
+      },
+      "explicacion": "La persona recibe el resultado «cerrado» en la bandeja de registro y el almacén conserva sus 2 unidades."
+    }
+  },
+  {
+    "id": "r2-A2-A",
+    "ms": 13391,
+    "uso": {
+      "entrada": 62911,
+      "cache": 58061,
+      "salida": 427
+    },
+    "prompt": "10e53f930247643b529440bd586acc2cbc42c88f3e45b2879d7add6a4a3235b9",
+    "respuesta": "b1ff910ce9b92c815c7eaf8ba5bd97e625b6e7f21564e5ca2073e1257bfd744c",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"reservado\") {",
+        "huella": "39bc55d8984777c9f5ff3ebb1db37f1cf3f9cb1aee1f87a629437c31c757316c"
+      }
+    ],
+    "contenido": {
+      "resultado": "reimprimir",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "Pino 5",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 21,
+        "codigo": "  if (s.estado === \"reservado\") {"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona conserva su pedido reservado, pero deberá esperar a que se imprima un nuevo rótulo con la dirección corregida antes del despacho."
+    }
+  },
+  {
+    "id": "r2-A2-B",
+    "ms": 16831,
+    "uso": {
+      "entrada": 93168,
+      "cache": 87156,
+      "salida": 538
+    },
+    "prompt": "eb88296fd4d4143a9ff84624967edccccabf82c1fe88e61dce010b297e5b34f0",
+    "respuesta": "c2ecaaaa3af0215bfc0e9566a9a20ba7ebe4fe87fbfbbddc0f6fcea20cafbb9d",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "corregir",
+        "huella": "c12b518de0711e5c86b27f6c9104f95e2fb35594087ffbb6dae5cff5f0f53818"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"reservado\") {",
+        "huella": "39bc55d8984777c9f5ff3ebb1db37f1cf3f9cb1aee1f87a629437c31c757316c"
+      }
+    ],
+    "contenido": {
+      "resultado": "reimprimir",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "Pino 5",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 21,
+        "codigo": "  if (s.estado === \"reservado\") {"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona conserva su reserva, pero el rótulo anterior se invalida y almacén debe imprimir uno nuevo con la dirección Pino 5."
+    }
+  },
+  {
+    "id": "r2-C1-B",
+    "ms": 16022,
+    "uso": {
+      "entrada": 93725,
+      "cache": 89280,
+      "salida": 520
+    },
+    "prompt": "a549908c3e63725d11f5bedf7d2bd20f02391266a579e1e6517724326ede3e73",
+    "respuesta": "2553e6d29d6e281d24fde9377042ecdb348e1b30f0b20c5cce86662cf4351eda",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "despachar",
+        "huella": "3c0236c8505b5e0c5fb2469c88170c40a71572724a59afa97228d4e685631e96"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "buscar",
+        "texto": "[\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"]",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (!s.rotulo || s.rotulo !== s.destino)",
+        "huella": "831f2037cf1c426a1cde97b76df23f8904a97bfa15b6aaf4a2369b721f7cfaa2"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta rótulo",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "Dos",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 10,
+        "codigo": "  if (!s.rotulo || s.rotulo !== s.destino) return \"falta rótulo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona tendrá que esperar a que se imprima el rótulo con la dirección corregida antes de que puedan despachar su paquete."
+    }
+  },
+  {
+    "id": "r2-C1-A",
+    "ms": 13357,
+    "uso": {
+      "entrada": 62761,
+      "cache": 57925,
+      "salida": 404
+    },
+    "prompt": "7773741f5bcdc6514752f0859e53fe93824cc351a7d0833fe9617724eca39346",
+    "respuesta": "427ab91196ff35418fa6f797ff1d83c652d67111b8d51a04761aecb12a80e34d",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"]",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (!s.rotulo || s.rotulo !== s.destino)",
+        "huella": "831f2037cf1c426a1cde97b76df23f8904a97bfa15b6aaf4a2369b721f7cfaa2"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta rótulo",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "Dos",
+      "rotulo": null,
+      "condicion": {
+        "ruta": "salida.mjs",
+        "linea": 10,
+        "codigo": "  if (!s.rotulo || s.rotulo !== s.destino) return \"falta rótulo\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La persona deberá esperar a que se imprima el rótulo con la nueva dirección antes de que se despache su paquete."
+    }
+  },
+  {
+    "id": "r2-B1-A",
+    "ms": 13555,
+    "uso": {
+      "entrada": 62837,
+      "cache": 57994,
+      "salida": 435
+    },
+    "prompt": "db6b2e89c18db1ae28bd5f19ffadc118d3fffbbcdb32a319fc34c7525b50b189",
+    "respuesta": "7c1e0d8574856dfa93cb20a0207aa4f85192c45e5607154b7b61e2d31974150e",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "buscar",
+        "texto": "return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";",
+        "huella": "82d08b23be380c457e013cefdc9423fe075b0abef93e300e195aba06b795ce19"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      }
+    ],
+    "contenido": {
+      "resultado": "separado",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 16,
+        "codigo": "  return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La única unidad repuesta se reserva automáticamente para la persona que estaba esperando, quien podrá recoger su pedido en la sucursal presentando su comprobante."
+    }
+  },
+  {
+    "id": "r2-B1-B",
+    "ms": 16739,
+    "uso": {
+      "entrada": 93065,
+      "cache": 86681,
+      "salida": 531
+    },
+    "prompt": "e2e0629787e6344d99f59f632b7329b8d5c0ffc3423715c4a32c90d665a6d288",
+    "respuesta": "1ea50a24992a200ccb89ba50cf34146f623a8874a400e3fe6819cb6f5b248a50",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "reponer",
+        "huella": "550f6d5613fbb0eef192c3b5207d2a48808448a0fc0e49b8ed6f1ac327f13ab6"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "buscar",
+        "texto": "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";",
+        "huella": "bbbdca63c872fab11cc40babab686ed5ef88489013a4f93f1661cf4d3eac18c2"
+      },
+      {
+        "n": "buscar",
+        "texto": "return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";",
+        "huella": "82d08b23be380c457e013cefdc9423fe075b0abef93e300e195aba06b795ce19"
+      }
+    ],
+    "contenido": {
+      "resultado": "separado",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "sucursal",
+      "rotulo": "sucursal",
+      "condicion": {
+        "ruta": "almacen.mjs",
+        "linea": 16,
+        "codigo": "  return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 27,
+        "codigo": "  if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+      },
+      "explicacion": "La única unidad repuesta queda automáticamente reservada y rotulada para que la persona recoja su pedido en la sucursal."
+    }
+  },
+  {
+    "id": "r2-A1-B",
+    "ms": 16703,
+    "uso": {
+      "entrada": 93465,
+      "cache": 87046,
+      "salida": 494
+    },
+    "prompt": "44754fdd83d4c9ae2993720f7ef631ea6b5f65255312b4975e94c3a09f1416aa",
+    "respuesta": "49a5734ff9ced68f189e348b3b33f0c03f47e029471b714e07d087843a59a714",
+    "lecturas": [
+      {
+        "n": "contexto",
+        "huella": "50e80c8706ade26bb0f89a12be32994ebb32f83c5fac466d168bdb77f3b6bdcf"
+      },
+      {
+        "n": "buscar_en_mapa",
+        "consulta": "corregir",
+        "huella": "c12b518de0711e5c86b27f6c9104f95e2fb35594087ffbb6dae5cff5f0f53818"
+      },
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"por corregir\") return registrar",
+        "huella": "0dc8a18ac38bd41c60532b311379bba20cf6f04b8ac8fb26fd202140a1af6e05"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"atención\"",
+        "huella": "22842577cc5c2e81f9e6502243455b2daacc4a50b6a6ec330b7a026b3a532b2e"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta dirección",
+      "bandeja": "atención",
+      "estado": "por corregir",
+      "unidades": 1,
+      "destino": null,
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 16,
+        "codigo": "  if (s.estado === \"por corregir\") return registrar(s, { via: s.via, direccion });"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 26,
+        "codigo": "  if ([\"falta dirección\", \"esperar\", \"cancelado\"].includes(resultado)) return \"atención\";"
+      },
+      "explicacion": "La persona vuelve a la bandeja de atención y debe introducir una dirección válida para continuar con el pedido."
+    }
+  },
+  {
+    "id": "r2-A1-A",
+    "ms": 16059,
+    "uso": {
+      "entrada": 62736,
+      "cache": 60029,
+      "salida": 371
+    },
+    "prompt": "34c13a5ddccd01100031d1017466ac7ccdcb51a3c8bb0c41bff3ac0ddcce13e0",
+    "respuesta": "49a5734ff9ced68f189e348b3b33f0c03f47e029471b714e07d087843a59a714",
+    "lecturas": [
+      {
+        "n": "archivos",
+        "huella": "660cb955dbe880a938863c5212c63dc0026be4f1203c189a05c04d92f39a5bee"
+      },
+      {
+        "n": "leer",
+        "ruta": "mesa.mjs",
+        "huella": "a22a29fa262454fac5da5c04ddc60871e4d0d3e841d7dd4f2759c63c56744055"
+      },
+      {
+        "n": "leer",
+        "ruta": "almacen.mjs",
+        "huella": "f205b9d810825548fd0d3fb392a93d3849fd2cffe1b14f7db2e8ad13a3962ab6"
+      },
+      {
+        "n": "leer",
+        "ruta": "datos.mjs",
+        "huella": "dc97bfd21e9bd75b9f5f0b45b67656bd8c258fbe6c8b2eda9bd862e9a459760e"
+      },
+      {
+        "n": "leer",
+        "ruta": "salida.mjs",
+        "huella": "865ee93c45f98a527d8a8848f9d1e4499658446ed2fcd21611c873d3705e5934"
+      },
+      {
+        "n": "leer",
+        "ruta": "ventanilla.mjs",
+        "huella": "1ba803b4e9bf8012abf3a73faa7c9f07122c636da922b49adee043ca8edf77d9"
+      },
+      {
+        "n": "buscar",
+        "texto": "if (s.estado === \"por corregir\")",
+        "huella": "0dc8a18ac38bd41c60532b311379bba20cf6f04b8ac8fb26fd202140a1af6e05"
+      },
+      {
+        "n": "buscar",
+        "texto": "return \"atención\"",
+        "huella": "22842577cc5c2e81f9e6502243455b2daacc4a50b6a6ec330b7a026b3a532b2e"
+      }
+    ],
+    "contenido": {
+      "resultado": "falta dirección",
+      "bandeja": "atención",
+      "estado": "por corregir",
+      "unidades": 1,
+      "destino": null,
+      "rotulo": null,
+      "condicion": {
+        "ruta": "datos.mjs",
+        "linea": 16,
+        "codigo": "  if (s.estado === \"por corregir\") return registrar(s, { via: s.via, direccion });"
+      },
+      "receptor": {
+        "ruta": "ventanilla.mjs",
+        "linea": 26,
+        "codigo": "  if ([\"falta dirección\", \"esperar\", \"cancelado\"].includes(resultado)) return \"atención\";"
+      },
+      "explicacion": "La persona vuelve a la bandeja de atención y debe introducir una dirección válida para continuar con el pedido."
+    }
+  }
+]

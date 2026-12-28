@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contar mi experiencia
+    url: https://github.com/axelrdz-4766/Filum/discussions/categories/general
+    about: Comparte qué te resultó sencillo o en qué paso te perdiste.
+  - name: Preguntar cómo usar Filum
+    url: https://github.com/axelrdz-4766/Filum/discussions/categories/q-a
+    about: Pide ayuda con la pizarra, un agente o la instalación.

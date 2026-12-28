@@ -1,0 +1,18 @@
+# Exclusivo del espacio de conversación. Sin credenciales ni permisos de aprobación.
+sandbox_mode = "read-only"
+web_search = "disabled"
+
+[features]
+computer_use = false
+browser_use = false
+in_app_browser = false
+browser_use_external = false
+shell_tool = false
+multi_agent_v2 = false
+
+[agents]
+enabled = false
+
+[mcp_servers.filum]
+url = "http://127.0.0.1:4371/mcp?canal=codex"
+required = true

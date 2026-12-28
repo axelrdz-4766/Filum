@@ -1,0 +1,21 @@
+name: Pedir una mejora
+description: Propón una forma de hacer más fácil una tarea.
+title: "[Mejora] "
+labels: ["beta", "enhancement"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: ¿Qué te gustaría poder hacer?
+      description: Describe la tarea con tus palabras y sin información privada.
+      placeholder: Al volver a una pizarra quiero encontrar la última decisión pendiente.
+    validations:
+      required: true
+  - type: textarea
+    id: obstaculo
+    attributes:
+      label: ¿Cómo lo haces hoy y qué te cuesta?
+  - type: textarea
+    id: resultado
+    attributes:
+      label: ¿Cómo sabrías que quedó resuelto?

@@ -1,0 +1,776 @@
+{
+  "c12b518de0711e5c86b27f6c9104f95e2fb35594087ffbb6dae5cff5f0f53818": {
+    "destino": null,
+    "estado": "varias_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [
+      {
+        "accion_id": "asignar-bandeja",
+        "accion_nombre": "Asignar la bandeja del resultado",
+        "citas": 7,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "asignar-bandeja",
+          "paso_id": "registro"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "asignar-registro"
+        ],
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 30,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "bandeja"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar la bandeja «registro»",
+        "paso_id": "registro",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "corregir-direccion",
+        "accion_nombre": "Corregir la dirección",
+        "citas": 10,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "corregir-direccion"
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 13,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Corregir la dirección",
+        "paso_id": null,
+        "relacion_id": null
+      },
+      {
+        "accion_id": "corregir-direccion",
+        "accion_nombre": "Corregir la dirección",
+        "citas": 5,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "corregir-direccion",
+          "paso_id": "corregido"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "reserva-corregido"
+        ],
+        "fuentes": [
+          {
+            "huella": "4be383881a7540586fabb782fff5e9536c2ebab465d90debbce60ed36893f8b2",
+            "linea": 20,
+            "ruta": "datos.mjs",
+            "simbolo": "corregir"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar «corregido» y el nuevo destino en registro",
+        "paso_id": "corregido",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "corregir-direccion",
+        "accion_nombre": "Corregir la dirección",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "corregir-direccion",
+          "paso_id": "estado"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "via-estado"
+        ],
+        "fuentes": [
+          {
+            "huella": "4be383881a7540586fabb782fff5e9536c2ebab465d90debbce60ed36893f8b2",
+            "linea": 17,
+            "ruta": "datos.mjs",
+            "simbolo": "corregir"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿El pedido está listo o reservado?",
+        "paso_id": "estado",
+        "relacion_id": null,
+        "salidas": [
+          "estado-rechazado",
+          "estado-normalizar"
+        ]
+      },
+      {
+        "accion_id": "corregir-direccion",
+        "accion_nombre": "Corregir la dirección",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "corregir-direccion",
+          "paso_id": "guardar"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "igual-guardar"
+        ],
+        "fuentes": [
+          {
+            "huella": "4be383881a7540586fabb782fff5e9536c2ebab465d90debbce60ed36893f8b2",
+            "linea": 20,
+            "ruta": "datos.mjs",
+            "simbolo": "corregir"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Guardar la nueva dirección de reparto",
+        "paso_id": "guardar",
+        "relacion_id": null,
+        "salidas": [
+          "guardar-reserva"
+        ]
+      }
+    ],
+    "siguiente": 5,
+    "total": 35,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  },
+  "550f6d5613fbb0eef192c3b5207d2a48808448a0fc0e49b8ed6f1ac327f13ab6": {
+    "destino": null,
+    "estado": "varias_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [
+      {
+        "abre_accion": "reponer-unidad",
+        "accion_id": "procesar-pedido",
+        "accion_nombre": "Procesar los eventos de un pedido",
+        "citas": 2,
+        "consecuencia": "Reponer una unidad",
+        "decision": "¿Qué acción solicita el evento?",
+        "desde": "identificar",
+        "destino": {
+          "accion_id": "procesar-pedido",
+          "paso_id": "reponer",
+          "relaciones": [
+            "accion-reponer"
+          ]
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 11,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "hasta": "reponer",
+        "motivo": "conexión",
+        "nombre": "reponer",
+        "paso_id": "reponer",
+        "relacion_id": "accion-reponer"
+      },
+      {
+        "abre_accion": "reponer-unidad",
+        "accion_id": "procesar-pedido",
+        "accion_nombre": "Procesar los eventos de un pedido",
+        "citas": 3,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "reponer-unidad",
+          "origen_id": "procesar-pedido"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "accion-reponer"
+        ],
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 15,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "identidad del paso",
+        "nombre": "Reponer una unidad",
+        "paso_id": "reponer",
+        "relacion_id": null,
+        "salidas": [
+          "resultado-reponer"
+        ]
+      },
+      {
+        "accion_id": "reponer-unidad",
+        "accion_nombre": "Reponer una unidad",
+        "citas": 5,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "reponer-unidad"
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 15,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Reponer una unidad",
+        "paso_id": null,
+        "relacion_id": null
+      },
+      {
+        "accion_id": "reponer-unidad",
+        "accion_nombre": "Reponer una unidad",
+        "citas": 3,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "reponer-unidad",
+          "paso_id": "error-conversion"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "incremento-fallido"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 15,
+            "ruta": "almacen.mjs",
+            "simbolo": "reponer"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Interrumpir el proceso con TypeError",
+        "paso_id": "error-conversion",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "reponer-unidad",
+        "accion_nombre": "Reponer una unidad",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "reponer-unidad",
+          "paso_id": "espera"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "incremento-correcto"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 16,
+            "ruta": "almacen.mjs",
+            "simbolo": "reponer"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿Está el pedido en espera?",
+        "paso_id": "espera",
+        "relacion_id": null,
+        "salidas": [
+          "sin-espera",
+          "con-espera"
+        ]
+      }
+    ],
+    "siguiente": 5,
+    "total": 13,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  },
+  "3c0236c8505b5e0c5fb2469c88170c40a71572724a59afa97228d4e685631e96": {
+    "destino": null,
+    "estado": "varias_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [
+      {
+        "accion_id": "despachar-paquete",
+        "accion_nombre": "Despachar el paquete",
+        "citas": 8,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "despachar-paquete"
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 18,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Despachar el paquete",
+        "paso_id": null,
+        "relacion_id": null
+      },
+      {
+        "accion_id": "despachar-paquete",
+        "accion_nombre": "Despachar el paquete",
+        "citas": 4,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "despachar-paquete",
+          "paso_id": "despachado"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "confirmar-despacho"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 12,
+            "ruta": "salida.mjs",
+            "simbolo": "despachar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar «despachado» en «reparto» y el estado «en camino»",
+        "paso_id": "despachado",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "despachar-paquete",
+        "accion_nombre": "Despachar el paquete",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "despachar-paquete",
+          "paso_id": "destino"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "rotulo-presente"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 10,
+            "ruta": "salida.mjs",
+            "simbolo": "despachar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿Coincide el rótulo con el destino actual?",
+        "paso_id": "destino",
+        "relacion_id": null,
+        "salidas": [
+          "destino-distinto",
+          "destino-coincide"
+        ]
+      },
+      {
+        "accion_id": "despachar-paquete",
+        "accion_nombre": "Despachar el paquete",
+        "citas": 4,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "despachar-paquete",
+          "paso_id": "esperar-visita"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "recogida-local"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 9,
+            "ruta": "salida.mjs",
+            "simbolo": "despachar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar «esperar visita» en la bandeja «mostrador»",
+        "paso_id": "esperar-visita",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "despachar-paquete",
+        "accion_nombre": "Despachar el paquete",
+        "citas": 4,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "despachar-paquete",
+          "paso_id": "falta-rotulo"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "rotulo-ausente",
+          "destino-distinto"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 10,
+            "ruta": "salida.mjs",
+            "simbolo": "despachar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar «falta rótulo» en la bandeja «almacén»",
+        "paso_id": "falta-rotulo",
+        "relacion_id": null,
+        "salidas": []
+      }
+    ],
+    "siguiente": 5,
+    "total": 16,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  },
+  "5c700db4f98dd93ff20d6e71064d821b352576d31afb589ba9033d12e0461b26": {
+    "destino": null,
+    "estado": "sin_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [],
+    "siguiente": null,
+    "total": 0,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  },
+  "8d862c51712cca0c9532962c935b2b64b6b26faa4d2bcf41dc59d60920851d90": {
+    "destino": null,
+    "estado": "varias_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [
+      {
+        "accion_id": "cancelar-pedido",
+        "accion_nombre": "Cancelar el pedido",
+        "citas": 8,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "cancelar-pedido"
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 16,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Cancelar el pedido",
+        "paso_id": null,
+        "relacion_id": null
+      },
+      {
+        "accion_id": "cancelar-pedido",
+        "accion_nombre": "Cancelar el pedido",
+        "citas": 3,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "cancelar-pedido",
+          "paso_id": "cancelar"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "sin-reserva",
+          "unidad-devuelta"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 22,
+            "ruta": "almacen.mjs",
+            "simbolo": "cancelar"
+          }
+        ],
+        "motivo": "identidad del paso",
+        "nombre": "Marcar el pedido como cancelado y eliminar el rótulo",
+        "paso_id": "cancelar",
+        "relacion_id": null,
+        "salidas": [
+          "cancelacion-atencion"
+        ]
+      },
+      {
+        "accion_id": "cancelar-pedido",
+        "accion_nombre": "Cancelar el pedido",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "cancelar-pedido",
+          "paso_id": "cerrado"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "ventanilla-estado"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 20,
+            "ruta": "almacen.mjs",
+            "simbolo": "cancelar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿El pedido está en camino, entregado o cancelado?",
+        "paso_id": "cerrado",
+        "relacion_id": null,
+        "salidas": [
+          "estado-cerrado",
+          "estado-cancelable"
+        ]
+      },
+      {
+        "accion_id": "cancelar-pedido",
+        "accion_nombre": "Cancelar el pedido",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "cancelar-pedido",
+          "paso_id": "devolver"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "con-reserva"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 21,
+            "ruta": "almacen.mjs",
+            "simbolo": "cancelar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Devolver una unidad al almacén",
+        "paso_id": "devolver",
+        "relacion_id": null,
+        "salidas": [
+          "unidad-devuelta"
+        ]
+      },
+      {
+        "accion_id": "cancelar-pedido",
+        "accion_nombre": "Cancelar el pedido",
+        "citas": 2,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "cancelar-pedido",
+          "paso_id": "mostrar-cerrado"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "registro-consola"
+        ],
+        "fuentes": [
+          {
+            "huella": "7a522b1c095851bf88dc395cd16b3b1c7143225796b0f76edc1a78d3cb1dbbf8",
+            "linea": 20,
+            "ruta": "almacen.mjs",
+            "simbolo": "cancelar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar «cerrado» y conservar el pedido sin cambios",
+        "paso_id": "mostrar-cerrado",
+        "relacion_id": null,
+        "salidas": []
+      }
+    ],
+    "siguiente": 5,
+    "total": 14,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  },
+  "9cee4b5d18806b40e5343788ea2c87420df16166fe79b89ff0be92807676fe6a": {
+    "destino": null,
+    "estado": "varias_coincidencias",
+    "procedencia": "Citas guardadas en el documento",
+    "repositorio_disponible": true,
+    "resultados": [
+      {
+        "accion_id": "asignar-bandeja",
+        "accion_nombre": "Asignar la bandeja del resultado",
+        "citas": 7,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "asignar-bandeja",
+          "paso_id": "registro"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "asignar-registro"
+        ],
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 30,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "bandeja"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Mostrar la bandeja «registro»",
+        "paso_id": "registro",
+        "relacion_id": null,
+        "salidas": []
+      },
+      {
+        "accion_id": "entregar-paquete",
+        "accion_nombre": "Entregar el paquete",
+        "citas": 8,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "entregar-paquete"
+        },
+        "entrada_http": null,
+        "fuentes": [
+          {
+            "huella": "01f8196cd8f8169c3be4e110a044bfefba9079d5d0aac1dcb02ba56be8fa0d0c",
+            "linea": 19,
+            "ruta": "ventanilla.mjs",
+            "simbolo": "atender"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "Entregar el paquete",
+        "paso_id": null,
+        "relacion_id": null
+      },
+      {
+        "accion_id": "entregar-paquete",
+        "accion_nombre": "Entregar el paquete",
+        "citas": 2,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "entregar-paquete",
+          "paso_id": "comprobar-camino"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "mostrador-a-camino"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 17,
+            "ruta": "salida.mjs",
+            "simbolo": "entregar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿El paquete está en camino?",
+        "paso_id": "comprobar-camino",
+        "relacion_id": null,
+        "salidas": [
+          "camino-a-entrega",
+          "camino-a-fuera"
+        ]
+      },
+      {
+        "accion_id": "entregar-paquete",
+        "accion_nombre": "Entregar el paquete",
+        "citas": 1,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "entregar-paquete",
+          "paso_id": "comprobar-mostrador"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "solicitud-a-mostrador"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 16,
+            "ruta": "salida.mjs",
+            "simbolo": "entregar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿El paquete está reservado para recoger en mostrador?",
+        "paso_id": "comprobar-mostrador",
+        "relacion_id": null,
+        "salidas": [
+          "mostrador-a-recibo",
+          "mostrador-a-camino"
+        ]
+      },
+      {
+        "accion_id": "entregar-paquete",
+        "accion_nombre": "Entregar el paquete",
+        "citas": 2,
+        "consecuencia": null,
+        "decision": null,
+        "destino": {
+          "accion_id": "entregar-paquete",
+          "paso_id": "comprobar-recibo"
+        },
+        "entrada_http": null,
+        "entradas": [
+          "mostrador-a-recibo"
+        ],
+        "fuentes": [
+          {
+            "huella": "e6f9ddd04fb24bbf9fa6fec108470accf2f24158042294f3bd5cb5830e85d31a",
+            "linea": 18,
+            "ruta": "salida.mjs",
+            "simbolo": "entregar"
+          }
+        ],
+        "motivo": "símbolo",
+        "nombre": "¿El comprobante coincide con el folio del pedido?",
+        "paso_id": "comprobar-recibo",
+        "relacion_id": null,
+        "salidas": [
+          "recibo-a-entrega",
+          "recibo-a-revision"
+        ]
+      }
+    ],
+    "siguiente": 5,
+    "total": 15,
+    "version_fuentes": "6a020573a702a46093cd261f1600e3220e0fdfadca7c29827204f8b4f52abc5a"
+  }
+}

@@ -1,0 +1,675 @@
+.papel { container-type: size; }
+.ver-todo svg {display:none}
+.minimapa button b {font-weight:inherit}
+.zoom {
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+}
+.zoom button {
+  min-width: 32px;
+  min-height: 34px;
+}
+.zoom .activar-recorrido {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 3px;
+  padding-inline: 12px;
+  background: #6249ac;
+  color: white;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.zoom .activar-recorrido:hover {
+  background: #503596;
+}
+.elegir-entrada {
+  width: min(340px, 94vw);
+  padding: 20px;
+  color: var(--tinta);
+  border-radius: 16px;
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra);
+}
+.elegir-entrada h2 {
+  margin: 0;
+  font:
+    1.4rem "Filum Manuscrita",
+    sans-serif;
+}
+.elegir-entrada::backdrop {
+  background: #32244b44;
+}
+.elegir-entrada button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.elegir-entrada b {
+  display: inline-block;
+  border-radius: 50%;
+  padding: 0.1em 0.55em;
+  background: var(--lavanda);
+  color: #54339f;
+  margin-right: 5px;
+}
+.elegir-entrada small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muda);
+}
+.elegir-entrada form button {
+  text-align: center;
+  border: 0;
+  color: #5c438e;
+}
+.panel:has(.recorrido-mapa) {
+  background: var(--papel);
+}
+.panel .recorrido-mapa {
+  margin: 0;
+  padding: 10px 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.indice-recorrido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: #624799;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.indice-recorrido b {
+  background: #eee7fc;
+  padding: 3px 7px;
+  border-radius: 16px;
+  font-weight: 600;
+  margin-left: auto;
+}
+.desde-recorrido {
+  font-size: 0.85rem;
+  color: #70687f;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.desde-recorrido span {
+  font-weight: 600;
+  color: #59478a;
+}
+.recorrido-mapa h2 {
+  font:
+    1.55rem/1.23 "Filum Manuscrita",
+    sans-serif;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.recorrido-mapa h2:focus {
+  outline: none;
+}
+.recorrido-mapa p {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #51495c;
+  overflow-wrap: anywhere;
+}
+.recorrido-mapa .salidas-recorrido {
+  gap: 7px;
+  margin-block: 16px;
+}
+.salidas-recorrido > small {
+  color: #655d72;
+  font-weight: 600;
+}
+.salidas-recorrido button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-color: #dcd4ed;
+  border-radius: 11px;
+  background: #faf9ff;
+  overflow-wrap: anywhere;
+}
+.salidas-recorrido button strong {
+  color: #583b9e;
+  font-weight: 650;
+  grid-column: 1;
+}
+.salidas-recorrido button span {
+  grid-column: 1;
+}
+.salidas-recorrido button i {
+  grid-column: 2;
+  grid-row: 1/-1;
+  font: 1.3rem system-ui;
+  color: #6949ad;
+}
+.salidas-recorrido button:hover,
+.salidas-recorrido button:focus-visible {
+  background: #f0ebff;
+  border-color: #9478d8;
+}
+.controles-recorrido {
+  gap: 5px;
+}
+.controles-recorrido button {
+  font-size: 0.85rem;
+  min-height: 36px;
+  padding: 6px 9px;
+}
+.recorrido-mapa .fin-recorrido {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #21664c;
+  background: #e1f6ec;
+  font-weight: 600;
+}
+.recorrido-mapa details {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+.recorrido-mapa summary {
+  cursor: pointer;
+  color: #594490;
+  font-weight: 550;
+}
+.huellas-recorrido ol {
+  padding-left: 19px;
+  margin-bottom: 0;
+}
+.huellas-recorrido li {
+  font-size: 0.91rem;
+  color: #584a75;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.huellas-recorrido small {
+  display: block;
+  color: var(--muda);
+}
+.huellas-recorrido button {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #c6bce7;
+}
+.nota-recorrido {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--muda);
+}
+.papel[data-guiado] button[data-trayecto="activo"]:not([data-recorrido]) {
+  cursor: pointer;
+}
+
+.papel[data-guiado] .edge[data-anticipo] {
+  background: #e7ddff;
+  color: #39296e;
+}
+@media (max-width: 800px) {
+  .panel:has(.recorrido-mapa) {
+    max-height: 42%;
+    padding: 6px 12px;
+  }
+  .panel .recorrido-mapa {
+    padding: 0 2px 10px;
+  }
+  .recorrido-mapa h2 {
+    font-size: 1.26rem;
+  }
+  .recorrido-mapa p {
+    margin-block: 6px;
+  }
+  .salidas-recorrido button {
+    min-height: 44px;
+  }
+  .recorrido-mapa .salidas-recorrido {
+    margin: 10px 0;
+  }
+  .indice-recorrido {
+    margin-bottom: 4px;
+  }
+  .recorrido-mapa .controles-recorrido button {
+    min-height: 40px;
+  }
+}
+@container (max-width: 740px) {
+  .papel .zoom {
+    bottom: 9px;
+    left: 9px;
+    max-width: calc(100% - 18px);
+    flex-wrap: wrap;
+    transform: none;
+  }
+  .papel .zoom button {
+    min-height: 40px;
+    min-width: 35px;
+    padding-inline: 7px;
+    font-size: 0.9rem;
+  }
+  .papel .zoom .activar-recorrido {
+    padding-inline: 10px;
+  }
+  .papel .minimapa,
+  .papel .minimapa:not(:has(.mini-plano)) {
+    bottom: 64px;
+    right: 9px;
+  }
+  .minimapa button {
+    min-height: 36px;
+  }
+}
+@container (max-width: 414px) {
+  .papel .zoom {
+    gap: 0;
+  }
+  .papel .zoom button {
+    padding-inline: 5px;
+  }
+  .papel .zoom:has(.volver-ruta) .activar-recorrido span {
+    display: none;
+  }
+  .papel .zoom .activar-recorrido {
+    margin-left: 1px;
+    justify-content: center;
+  }
+}
+@container (max-width: 298px) {
+  .papel .zoom .activar-recorrido span {
+    display: none;
+  }
+}
+
+/* El contorno sigue la silueta, incluso al cambiar el zoom. */
+.contorno,
+.hilo {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  color: #7052c7;
+}
+.contorno.actual.resultado {
+  color: #288363;
+}
+.contorno .perfil {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  fill: none;
+}
+.contorno .halo {
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 8;
+  stroke-opacity: 0.11;
+  fill: currentColor;
+  fill-opacity: 0.06;
+}
+.contorno.actual .perfil {
+  stroke-width: 2.3;
+}
+.contorno.posible .perfil {
+  stroke-dasharray: 0.018 0.014;
+}
+.contorno.seleccion .perfil {
+  stroke-width: 1;
+  stroke-dasharray: 0.007 0.009;
+}
+.contorno.seleccion .halo {
+  stroke-width: 4;
+  fill-opacity: 0.02;
+}
+.contorno.posible .halo {
+  stroke-width: 5;
+  fill-opacity: 0.12;
+}
+.plano
+  .nodo:is([aria-pressed="true"], [data-recorrido], .resaltado):not(
+    :focus-visible
+  ):not([data-diferencia]) {
+  outline: none;
+}
+.plano .nodo:focus-visible {
+  outline: 2px solid #50329b;
+  outline-offset: 5px;
+}
+.hilo {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.hilo .cauce {
+  stroke-width: 10;
+  opacity: 0.16;
+}
+.hilo.anticipo .cauce {
+  stroke-width: 12;
+  opacity: 0.25;
+}
+.hilo .avance {
+  stroke-width: 7;
+  opacity: 0;
+}
+.papel .edge[data-sin-texto] {
+  background: transparent;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+}
+.papel .edge[data-sin-texto]:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow: 0 0 0 1px #aa8cf7 inset;
+  border-radius: 12px;
+}
+.papel .edge[data-recorrido]:not([data-sin-texto]) {
+  color: white;
+  background: #6247ac;
+}
+.papel .nodo[data-anticipo] {
+  background: transparent;
+}
+.papel[data-guiado] .mini-plano {
+  width: 150px;
+  height: 97px;
+}
+.papel[data-guiado] .minimapa,
+.papel[data-guiado] .minimapa:not(:has(.mini-plano)) {
+  top: 12px;
+  bottom: auto;
+  right: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) .hilo .avance {
+    animation: viajar 0.49s cubic-bezier(0.2, 0.58, 0.22, 1) both;
+    stroke-dasharray: 0.035 0.965;
+  }
+  :root:not([data-reducir]) .contorno:is(.agente, .actual) .perfil {
+    stroke-dasharray: 1;
+    animation: rodear 0.4s cubic-bezier(0.22, 0.67, 0.26, 1) both;
+  }
+  :root:not([data-reducir]) .contorno.actual .halo {
+    animation: posar 0.56s ease-out both;
+  }
+  :root:not([data-reducir]) .contorno:is(.posible, .seleccion) {
+    animation: descubrir 0.13s ease-out;
+  }
+  :root:not([data-reducir]) .recorrido-mapa h2 {
+    animation: asomar 0.2s ease-out;
+  }
+  :root:not([data-reducir]) .salidas-recorrido i {
+    transition: translate 0.16s ease-out;
+  }
+  .salidas-recorrido button:is(:hover, :focus-visible) i {
+    translate: 2px 0;
+  }
+}
+@keyframes asomar {
+  from {
+    opacity: 0.58;
+    translate: 0 3px;
+  }
+}
+@keyframes viajar {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  14%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -0.965;
+  }
+}
+@keyframes rodear {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes posar {
+  0% {
+    fill-opacity: 0.02;
+    stroke-opacity: 0;
+  }
+  50% {
+    fill-opacity: 0.15;
+    stroke-opacity: 0.2;
+  }
+  100% {
+    fill-opacity: 0.06;
+    stroke-opacity: 0.11;
+  }
+}
+@keyframes descubrir {
+  from {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 800px) {
+  .panel:has(.recorrido-mapa) {
+    display: flex;
+    flex-direction: column;
+    max-height: 67%;
+    min-height: min(42%, 212px);
+  }
+  .panel:has(.recorrido-mapa) .medidas-panel {
+    order: 2;
+    position: static;
+  }
+  .recorrido-mapa .indice-recorrido {
+    min-height: 23px;
+    margin-bottom: 2px;
+  }
+  .recorrido-mapa .desde-recorrido {
+    margin: 2px 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .recorrido-mapa .salidas-recorrido {
+    grid-template-columns: repeat(auto-fit, minmax(min(127px, 100%), 1fr));
+    margin-block: 8px;
+  }
+  .salidas-recorrido > small {
+    display: none;
+  }
+  .salidas-recorrido button {
+    font-size: 0.92rem;
+    display: block;
+    padding: 6px 8px;
+  }
+  .salidas-recorrido button i {
+    display: none;
+  }
+  .salidas-recorrido button strong {
+    display: block;
+  }
+  .recorrido-mapa .controles-recorrido {
+    margin-top: 5px;
+  }
+  .papel .zoom .activar-recorrido:only-child {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 710px) and (max-width: 800px) {
+  .recorrido-mapa .desde-recorrido {
+    display: none;
+  }
+  .panel .recorrido-mapa {
+    font-size: 0.93rem;
+  }
+  .recorrido-mapa p {
+    font-size: 0.95em;
+  }
+  .recorrido-mapa h2 {
+    font-size: 1.15rem;
+  }
+}
+
+.pedir-desde-ruta {color:#533794; padding:9px 14px; margin-top:13px; font-weight:600; border-color:#cfc1ec;}
+.peticion-ruta>small {color:#604499; font-weight:600;}
+.peticion-ruta h2 {font:1.45rem/1.28 "Filum Manuscrita",sans-serif; margin:8px 0 12px; overflow-wrap:anywhere;}
+.peticion-ruta {padding-top:6px;}
+
+/* La comparación conserva los dos trazos sin robar el foco al paso actual. */
+.papel .edge[data-comparacion]:not([data-recorrido],[data-anticipo],[data-sin-texto]) {
+  background:#f0eaff; color:#412b82; border-radius:5px;
+}
+.papel .edge[data-comparacion="referencia"]:not([data-recorrido],[data-anticipo],[data-sin-texto]) {
+  background:#e1f5ea; color:#155d46;
+}
+.hilo.referencia .cauce {stroke:#23795f; stroke-width:6; opacity:.62; stroke-dasharray:6 11;}
+.hilo.elegida .cauce {stroke:#7752c5; stroke-width:7; opacity:.44;}
+.contraste-rutas, .repetir-ruta {
+  display: grid;
+  gap: 9px;
+  margin-block: 12px;
+  font-size: .91rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.contraste-rutas [role=status] {
+  background: #f6f3fc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  display:grid;
+  gap:5px;
+  line-height: 1.4;
+}
+.contraste-rutas strong {font-size: 1.04rem; color:#3e3168;}
+.punto-decision, .diferencia-rutas {color: #5e556b;}
+.contraste-rutas small {display:block; padding-left:23px; color:#595366;}
+.opcion-antes::before, .opcion-ahora::before {
+  content:"";
+  display:inline-block;
+  width:17px;
+  margin:0 .46rem .21em 0;
+  border-top:3px dashed #23795f;
+}
+.opcion-ahora::before {border-top: 3px solid #7653c3;}
+.volver-rutas {display:flex;flex-wrap:wrap;gap:3px;}
+.volver-rutas button {background:none; border:none; color:#594388; font-size:.85rem; padding:6px; text-decoration:underline; text-underline-offset:3px; }
+.repetir-ruta label {display:grid;gap:4px;min-width:0;font-size:.86rem;color:#5c536c;}
+.repetir-ruta select {width:100%;min-width:0;padding:7px 6px;}
+.repetir-ruta button {display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 8px;color:#493485;background:#f2eefc;border-color:#d8cff3;font-weight:600;}
+.repetir-ruta button:hover,.volver-rutas button:hover {background:#e9e2fa;}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-reducir]) .contraste-rutas [role=status] {animation:mostrar-rutas .2s ease-out both;}
+}
+@keyframes mostrar-rutas {from{transform:translateY(4px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* Las vueltas anticipadas son posibles. Las visitas siguen siendo elecciones. */
+.hilo.regreso .cauce {
+  stroke: #7356bb;
+  stroke-dasharray: 3 8;
+  stroke-width: 4;
+  opacity: .86;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) .hilo.regreso {
+    animation: anticipar-regreso .22s ease-out backwards;
+  }
+}
+@keyframes anticipar-regreso {
+  from { opacity: 0 }
+}
+.salidas-recorrido button:has(.destino-vuelta) {
+  grid-template-columns: minmax(0,1fr) auto;
+  row-gap: 3px;
+}
+.salidas-recorrido button .destino-vuelta {
+  display:flex;
+  gap:4px;
+  align-items:center;
+  color:#665586;
+  font-size:.81rem;
+  grid-column:2;
+  grid-row:1;
+}
+.salidas-recorrido button .destino-vuelta i {
+  display:inline;
+  font:1.05rem/1 system-ui;
+}
+.salidas-recorrido button:has(.destino-vuelta) span {
+  grid-column:1/-1;
+}
+.recorrido-mapa p.sin-salida {
+  color:#785322;
+  background:#fff3df;
+  padding:10px 12px;
+  border-radius:10px;
+  margin:8px 0;
+  font-size:.91rem;
+}
+@media(max-width:800px){
+  .salidas-recorrido button .destino-vuelta {margin-top:3px}
+}
+
+.papel .ultimo-cambio button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:34px;
+  color:#453361;
+  font-weight:500;
+}
+.ultimo-cambio button > svg {flex:none}
+.ultimo-cambio button + button > span > span {
+  display:inline-block;
+  vertical-align:bottom;
+  max-width:15em;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+}
+@container (max-width:740px) {
+  .papel .ultimo-cambio,
+  .papel:has(.minimapa) .ultimo-cambio {
+    left:9px;
+    bottom:64px;
+    right:auto;
+    top:auto;
+    gap:1px;
+  }
+  .papel .ultimo-cambio button, .papel .minimapa button {min-width:40px;min-height:40px}
+  .papel .ultimo-cambio button + button > span > span {display:none}
+}
+@container (max-width:460px) {
+  .papel .ultimo-cambio button:first-child > span {display:none}
+}
+@container (max-width:352px) {
+  .papel .ultimo-cambio button > span {display:none}
+}
+
+/* Con una ficha alta, tres grupos de controles comparten una sola fila.
+   Al expandir el minimapa se conserva espacio para volver a plegarlo. */
+@container (max-height:300px) and (min-width:310px) and (max-width:740px) {
+  .papel:not([data-guiado]):has(.ultimo-cambio) {
+    .ultimo-cambio {right:50px;left:auto;top:auto;bottom:6px}
+    .ultimo-cambio button {min-width:36px;min-height:38px;padding:0}
+    .ultimo-cambio span, .zoom .activar-recorrido span, .ver-todo span {display:none}
+    .ver-todo svg {display:inline-block}
+    .minimapa:not(:has(.mini-plano)) {bottom:6px;right:5px}
+    .minimapa:not(:has(.mini-plano)) button {justify-content:center;padding:0;min-height:42px;min-width:36px}
+    .minimapa:not(:has(.mini-plano)) button :is(b,span) {display:none}
+    .zoom {bottom:6px;left:5px;gap:0;flex-wrap:nowrap}
+    .zoom button {min-width:30px;min-height:36px;padding-inline:3px;font-size:.8rem}
+  }
+}

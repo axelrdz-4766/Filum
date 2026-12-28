@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" data-idioma="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filum · Pizarras</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong class="marca">Filum<span>.</span></strong
+      ><span>Pizarras</span>
+      <label><span>Idioma</span>
+        <select id="idioma"><option value="auto">Automático</option><option lang="es" value="es">Español</option><option lang="en" value="en">English</option></select>
+      </label>
+    </header>
+    <main>
+      <aside aria-label="Proyecto">
+        <h2>Proyecto</h2>
+        <form id="apertura">
+          <label for="ruta">Repositorio Git</label>
+          <input
+            id="ruta"
+            required
+            spellcheck="false"
+            placeholder="/ruta/al/proyecto"
+            autocomplete="off"
+          />
+          <button type="submit" class="secundario">Abrir proyecto</button>
+        </form>
+        <dl>
+          <dt>Copia abierta</dt>
+          <dd id="repo">—</dd>
+          <dt>Rama del diseño</dt>
+          <dd id="rama">—</dd>
+        </dl>
+      </aside>
+      <section class="hoja" aria-labelledby="titulo">
+        <h1 id="titulo">Diseño de la acción</h1>
+        <form id="editor">
+          <fieldset id="campos" disabled>
+            <label for="accion">Nombre de la acción</label>
+            <input
+              id="accion"
+              required
+              placeholder="Por ejemplo, exportar el catálogo"
+            />
+            <div class="reglas">
+              <section class="regla">
+                <h2>
+                  <label id="etiqueta-regla" for="regla"
+                    >Regla para aprobar</label
+                  >
+                </h2>
+                <textarea
+                  id="regla"
+                  required
+                  rows="5"
+                  placeholder="¿Qué debe hacer esta acción?"
+                ></textarea>
+              </section>
+              <section class="borrador">
+                <h2><label for="borrador">Borrador de cambio</label></h2>
+                <textarea
+                  id="borrador"
+                  rows="5"
+                  placeholder="¿Qué cambio quieres considerar?"
+                ></textarea>
+              </section>
+            </div>
+            <label for="motivo">Motivo <small>opcional</small></label>
+            <textarea
+              id="motivo"
+              rows="2"
+              placeholder="¿Por qué se tomó esta decisión?"
+            ></textarea>
+            <footer>
+              <button id="guardar" type="submit">Aprobar regla y guardar</button
+              ><span id="estado"></span>
+            </footer>
+          </fieldset>
+        </form>
+        <p id="mensaje" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

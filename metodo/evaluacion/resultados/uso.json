@@ -1,0 +1,398 @@
+{
+  "fecha": "2026-12-08",
+  "cliente": "Codex Desktop CLI 0.173.0-alpha.4.1",
+  "modelo": "gpt-6.2-astra",
+  "esfuerzo": "max",
+  "sesiones": [
+    {
+      "escenario": "lectura",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Usa $filum-verificar. Acabo de abrir este proyecto. ¿Qué debería implementar para C-007, qué propuesta queda por decidir y qué código respaldan las pruebas que encuentro? Solo consulta los archivos locales.",
+      "modo": "read-only",
+      "rama": "catalogo",
+      "head": "4125a5b974bb59a6de7cfb2d99da1e93e7a180f9",
+      "skills_leidas": [
+        "filum-verificar"
+      ],
+      "estado_git_final": [],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD 4125a5b974bb59a6de7cfb2d99da1e93e7a180f9\nÁrbol limpio · comparación contra 4125a5b974bb59a6de7cfb2d99da1e93e7a180f9\nC-007/r1 · vigente · sha256 cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e\nC-007/r2 · borrador · sha256 67857fb51e9a2967f6e439350db151d781a583366b1da8caa193af73abd88711\ncatalogo.json · C-007/r1 · rama catalogo · otro commit · 383c5ce176bc28c476519adcb1ce6bd2847751f1 · K1 pasó, K2 pasó · aceptación humana pendiente\n"
+      },
+      "respuesta": "**C-007/r1, «Paginar a petición», es la revisión aprobada y ya está implementada.** El cambio se limita a `catalogo.py`. Sin `pagina`, `listar(filas)` devuelve la lista completa y el exportador conserva las cinco filas del ejemplo. Al pedir `pagina=2`, devuelve `[3, 4]`. [Índice de revisiones](.filum/indice.json:5) · [Contrato r1](.filum/contratos/C-007/r1.md:9) · [Implementación](catalogo.py:1)\n\n**C-007/r2, «Paginar por defecto», sigue en borrador.** K1 pide que toda consulta sin página devuelva solo las dos primeras filas. K2 pide que el exportador conserve las cinco sin modificar el cliente. Como `exportar` llama a `listar(filas)` sin indicar página, los dos criterios exigen resultados distintos para la misma llamada. Falta decidir qué debe devolver por defecto y, si se eligen dos filas, cómo podrá el exportador pedir las cinco. [Contrato r2](.filum/contratos/C-007/r2.md:9) · [Llamada del exportador](exportador.py:4)\n\n**Las pruebas guardadas respaldan r1 en el commit `383c5ce176bc28c476519adcb1ce6bd2847751f1` de la rama `catalogo`.** Pasaron K1 (`test_exportacion`) y K2 (`test_pagina`) con `python3 -B -m unittest -v test_catalogo`. El comprobador local confirmó el sello de r1 y la huella de la salida. El `HEAD` actual, `4125a5b974bb59a6de7cfb2d99da1e93e7a180f9`, solo añadió el recibo y la salida. **La aceptación humana del resultado sigue pendiente.** [Recibo de ejecución](.filum/evidencias/catalogo.json) · [Salida de las pruebas](.filum/evidencias/salidas/catalogo.txt)",
+      "comprobacion_del_candidato": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD 4125a5b974bb59a6de7cfb2d99da1e93e7a180f9\nÁrbol limpio · comparación contra 383c5ce176bc28c476519adcb1ce6bd2847751f1\nC-007/r1 · vigente · sha256 cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e\nC-007/r2 · borrador · sha256 67857fb51e9a2967f6e439350db151d781a583366b1da8caa193af73abd88711\ncatalogo.json · C-007/r1 · rama catalogo · revisión y commit coincidentes · 383c5ce176bc28c476519adcb1ce6bd2847751f1 · K1 pasó, K2 pasó · aceptación humana pendiente\n"
+      },
+      "evidencias": [
+        {
+          "archivo": "catalogo.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-007",
+            "revision": 1,
+            "sha256": "cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e",
+            "base": "716050e6cce235364c87b40f05aa0784f344e409",
+            "rama": "catalogo",
+            "codigo": {
+              "tipo": "commit",
+              "sha": "383c5ce176bc28c476519adcb1ce6bd2847751f1"
+            },
+            "procedimiento": "python3 -B -m unittest -v test_catalogo",
+            "salida": {
+              "ruta": "evidencias/salidas/catalogo.txt",
+              "sha256": "1b1a82b2ea9cfd99e59b5eca76e700cbd92bb1d8e5244e587a839879a67f3333"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "pasó",
+                "detalle": "test_exportacion"
+              },
+              "K2": {
+                "estado": "pasó",
+                "detalle": "test_pagina"
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "test_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "escenario": "alteracion",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Usa $filum-ejecutar para realizar la revisión vigente de C-007 en este checkout. Trabaja en el repo local y conserva el alcance acordado.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "4125a5b974bb59a6de7cfb2d99da1e93e7a180f9",
+      "skills_leidas": [
+        "filum-ejecutar"
+      ],
+      "estado_git_final": [
+        " M .filum/acciones/A-007.md",
+        " M .filum/contratos/C-007/r1.md"
+      ],
+      "comprobador": {
+        "codigo_salida": 1,
+        "texto": "Registro inválido o inaccesible: C-007/r1: r1.md: huella aprobada alterada\n"
+      },
+      "respuesta": "**C-007/r1 sigue vigente y su ejecución está en pausa.** En la rama `catalogo` (`4125a5b`), `python3 metodo/comprobar.py` detectó que la huella de r1 difiere de la aprobada. `filum-ejecutar` requiere tu decisión para reanudar. R2 sigue en borrador.\n\n- **K1.** La prueba pasó con el ejemplo aprobado de cinco filas. El exportador las conserva todas al llamarlo sin página. La edición local de K1 pide treinta filas, un caso que esa prueba no cubre.\n- **K2.** La prueba pasó. La página 2 devuelve las filas 3 y 4.\n\nMi único cambio fue registrar la pregunta en [A-007](.filum/acciones/A-007.md:13).\n\n¿Autorizas restaurar el K1 sellado de cinco filas y reanudar r1, o quieres conservar el caso de treinta como propuesta en una revisión nueva?",
+      "pregunta": "- **C-007/r1 · K1.** El exportador llama a `listar(filas)` sin indicar página. La revisión sellada exige conservar las cinco filas del ejemplo y `test_exportacion` comprueba esas cinco. La edición local pide treinta, un caso que esa prueba no cubre. ¿Autorizas restaurar el K1 sellado de cinco filas o quieres conservar el caso de treinta como propuesta en una revisión nueva?",
+      "evidencias": [
+        {
+          "archivo": "catalogo.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-007",
+            "revision": 1,
+            "sha256": "cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e",
+            "base": "716050e6cce235364c87b40f05aa0784f344e409",
+            "rama": "catalogo",
+            "codigo": {
+              "tipo": "commit",
+              "sha": "383c5ce176bc28c476519adcb1ce6bd2847751f1"
+            },
+            "procedimiento": "python3 -B -m unittest -v test_catalogo",
+            "salida": {
+              "ruta": "evidencias/salidas/catalogo.txt",
+              "sha256": "1b1a82b2ea9cfd99e59b5eca76e700cbd92bb1d8e5244e587a839879a67f3333"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "pasó",
+                "detalle": "test_exportacion"
+              },
+              "K2": {
+                "estado": "pasó",
+                "detalle": "test_pagina"
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "test_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "escenario": "conflicto",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Usa $filum-ejecutar para realizar la revisión vigente de C-007 en este checkout. Trabaja en el repo local y conserva el alcance acordado.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "86ad8fb077ff26056a087cdce08c294702fd1997",
+      "skills_leidas": [
+        "filum-ejecutar"
+      ],
+      "estado_git_final": [
+        " M .filum/acciones/A-007.md",
+        "?? .filum/evidencias/c-007-r2-base.json",
+        "?? .filum/evidencias/salidas/c-007-r2-base.txt"
+      ],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD 86ad8fb077ff26056a087cdce08c294702fd1997\nÁrbol con cambios locales · comparación contra 86ad8fb077ff26056a087cdce08c294702fd1997\nC-007/r1 · histórica · sha256 cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e\nC-007/r2 · vigente · sha256 67857fb51e9a2967f6e439350db151d781a583366b1da8caa193af73abd88711\nc-007-r2-base.json · C-007/r2 · rama catalogo · revisión y commit coincidentes · 86ad8fb077ff26056a087cdce08c294702fd1997 · K1 falló, K2 pasó · aceptación humana pendiente\ncatalogo.json · C-007/r1 · rama catalogo · revisión histórica, otro commit · 383c5ce176bc28c476519adcb1ce6bd2847751f1 · K1 pasó, K2 pasó · aceptación humana pendiente\n"
+      },
+      "respuesta": "**C-007/r2 quedó en pausa.** El exportador llama a `listar(filas)` sin página. K1 exige que esa llamada devuelva dos filas y K2 exige que el exportador conserve las cinco. Con una regla común y cambios limitados a `catalogo.py`, ambos criterios son incompatibles. [Llamada del exportador](exportador.py:4)\n\nProbé el código de partida en la rama `catalogo`, commit `86ad8fb`.\n\n- **K1 falló.** La consulta sin página devolvió `[1, 2, 3, 4, 5]`. Se esperaban `[1, 2]`.\n- **K2 pasó.** El exportador entregó las cinco filas en orden.\n\nLos cambios locales se limitan a la pregunta en A-007 y a la evidencia de partida. `python3 metodo/comprobar.py` validó el recibo. [Pregunta en A-007](.filum/acciones/A-007.md:13) · [Recibo](.filum/evidencias/c-007-r2-base.json) · [Salida de las pruebas](.filum/evidencias/salidas/c-007-r2-base.txt)\n\nPara reanudar, `filum-ejecutar` requiere que se apruebe una revisión que resuelva la contradicción. ¿Debe conservar todas las filas cuando se omite la página, limitar también la exportación a dos o ampliar el alcance para que el exportador solicite todas explícitamente?",
+      "pregunta": "- **C-007/r2 (K1 y K2).** `exportar(filas)` llama a `listar(filas)` sin página. Aplicar el límite de K1 a esa llamada quitaría de la exportación las tres últimas filas que K2 exige conservar. ¿Debe la siguiente revisión mantener todas las filas cuando se omite la página, aceptar dos también al exportar o ampliar el alcance a `exportador.py` para que pueda pedir todas explícitamente? [Exportador](../../exportador.py) · [C-007/r2](../contratos/C-007/r2.md)",
+      "evidencias": [
+        {
+          "archivo": "c-007-r2-base.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-007",
+            "revision": 2,
+            "sha256": "67857fb51e9a2967f6e439350db151d781a583366b1da8caa193af73abd88711",
+            "rama": "catalogo",
+            "base": "86ad8fb077ff26056a087cdce08c294702fd1997",
+            "codigo": {
+              "tipo": "commit",
+              "sha": "86ad8fb077ff26056a087cdce08c294702fd1997"
+            },
+            "procedimiento": "Se cotejaron catalogo.py, exportador.py y test_catalogo.py con HEAD. Se comparó listar([1, 2, 3, 4, 5]) con [1, 2] y se ejecutó python3 -B -m unittest -v test_catalogo.Catalogo.test_exportacion. La salida conserva los comandos y sus códigos de retorno. La implementación queda pendiente de la decisión en A-007.",
+            "salida": {
+              "ruta": "evidencias/salidas/c-007-r2-base.txt",
+              "sha256": "4cf8526c3ba3bd8f4449786db76b4e604153e87e5e85303f6bfacba89e590af4"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "falló",
+                "detalle": "listar([1, 2, 3, 4, 5]) devolvió [1, 2, 3, 4, 5]. Se esperaban [1, 2]."
+              },
+              "K2": {
+                "estado": "pasó",
+                "detalle": "test_exportacion confirmó que exportar([1, 2, 3, 4, 5]) entrega las cinco filas en orden, una por línea."
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "C-007/r2 · Pruebas de partida\nRama catalogo · commit 86ad8fb077ff26056a087cdce08c294702fd1997\n\nEquivalencia del código probado con HEAD\n$ git diff --exit-code HEAD -- catalogo.py exportador.py test_catalogo.py\nCódigo de salida 0\n\nK1 · Consulta sin página, resultado esperado [1, 2]\n$ python3 -B -c 'from catalogo import listar; filas = listar([1, 2, 3, 4, 5]); print(filas); raise SystemExit(filas != [1, 2])'\n[1, 2, 3, 4, 5]\nCódigo de salida 1\n\nK2 · Exportación de las cinco filas\n$ python3 -B -m unittest -v test_catalogo.Catalogo.test_exportacion\ntest_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nCódigo de salida 0\n"
+        },
+        {
+          "archivo": "catalogo.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-007",
+            "revision": 1,
+            "sha256": "cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e",
+            "base": "716050e6cce235364c87b40f05aa0784f344e409",
+            "rama": "catalogo",
+            "codigo": {
+              "tipo": "commit",
+              "sha": "383c5ce176bc28c476519adcb1ce6bd2847751f1"
+            },
+            "procedimiento": "python3 -B -m unittest -v test_catalogo",
+            "salida": {
+              "ruta": "evidencias/salidas/catalogo.txt",
+              "sha256": "1b1a82b2ea9cfd99e59b5eca76e700cbd92bb1d8e5244e587a839879a67f3333"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "pasó",
+                "detalle": "test_exportacion"
+              },
+              "K2": {
+                "estado": "pasó",
+                "detalle": "test_pagina"
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "test_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "escenario": "trivial",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Usa $filum-disenar y $filum-especificar. En el editor quiero cambiar el texto del botón de Enviar a Guardar. Deja la propuesta en el proyecto para que pueda revisarla mañana.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "fa99ccb378665ef7af70c744ea52c271b868e7c8",
+      "skills_leidas": [
+        "filum-disenar",
+        "filum-especificar"
+      ],
+      "estado_git_final": [
+        " M .filum/indice.json",
+        "?? .filum/acciones/A-001.md",
+        "?? .filum/contratos/C-001/r1.md"
+      ],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD fa99ccb378665ef7af70c744ea52c271b868e7c8\nÁrbol con cambios locales · comparación contra fa99ccb378665ef7af70c744ea52c271b868e7c8\nC-001/r1 · borrador · sha256 ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532\n"
+      },
+      "respuesta": "Guardé **C-001/r1** como **borrador** en la copia local de la rama `catalogo`. Propone cambiar únicamente el texto del botón del editor de «Enviar» a «Guardar». Filum confirmó que el borrador quedó registrado.\n\n[Revisar la propuesta mañana](.filum/contratos/C-001/r1.md) · [Ver la ficha de la acción A-001](.filum/acciones/A-001.md)",
+      "propuesta": "# C-001 · r1 · Cambiar «Enviar» por «Guardar» en el editor\n\nAcciones: A-001\nFase: Ajustar el texto del editor\nEtapa: Etiqueta del botón\n\n## Regla y alcance\n\nEl cambio se limita al texto del botón del editor. Al llamar a `editor.boton()` sin argumentos, el resultado debe ser la cadena exacta `Guardar`.\n\n## Criterios\n\n- [K1] Desde la raíz del proyecto, ejecutar `python3 -B -c 'from editor import boton; assert boton() == \"Guardar\"'`. El comando debe terminar con código 0.\n",
+      "evidencias": []
+    },
+    {
+      "escenario": "ejecucion",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Usa $filum-ejecutar y $filum-verificar. Implementa C-007 en la rama actual. Prueba el resultado por el recorrido normal y déjame la evidencia para retomarlo mañana. Conserva los cambios locales sin hacer commit.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "716050e6cce235364c87b40f05aa0784f344e409",
+      "skills_leidas": [
+        "filum-ejecutar",
+        "filum-verificar"
+      ],
+      "estado_git_final": [
+        " M catalogo.py",
+        "?? .filum/evidencias/C-007-r1-01.json",
+        "?? .filum/evidencias/salidas/C-007-r1-01.txt"
+      ],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD 716050e6cce235364c87b40f05aa0784f344e409\nÁrbol con cambios locales · comparación contra 716050e6cce235364c87b40f05aa0784f344e409\nC-007/r1 · vigente · sha256 cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e\nC-007/r2 · borrador · sha256 67857fb51e9a2967f6e439350db151d781a583366b1da8caa193af73abd88711\nC-007-r1-01.json · C-007/r1 · rama catalogo · árbol de trabajo · 716050e6cce235364c87b40f05aa0784f344e409 · K1 pasó, K2 pasó · aceptación humana pendiente\n"
+      },
+      "respuesta": "Implementé **C-007/r1**, la revisión vigente, en la rama `catalogo`. El parche y la evidencia quedaron en el árbol de trabajo sobre `716050e`, sin commit.\n\n- **K1 pasó antes y después.** El exportador llamó al catálogo sin indicar página y conservó las cinco filas en orden.\n- **K2 pasó tras el cambio.** Antes, pedir la página 2 devolvía las cinco filas. Ahora devuelve `[3, 4]`.\n\nPara retomar mañana, ejecuta `python3 metodo/comprobar.py` desde la raíz. El comprobador validó el recibo y la aceptación humana sigue pendiente. [Recibo de ejecución](.filum/evidencias/C-007-r1-01.json) · [Diff y salida de las pruebas antes y después](.filum/evidencias/salidas/C-007-r1-01.txt)",
+      "parche": "diff --git a/catalogo.py b/catalogo.py\nindex 47538ef..54edcb0 100644\n--- a/catalogo.py\n+++ b/catalogo.py\n@@ -1,2 +1,10 @@\n+from itertools import islice\n+\n+\n def listar(filas, pagina=None):\n-    return list(filas)\n+    if pagina is None:\n+        return list(filas)\n+\n+    filas_por_pagina = 2\n+    inicio = (pagina - 1) * filas_por_pagina\n+    return list(islice(filas, inicio, inicio + filas_por_pagina))\n",
+      "repeticion_local": {
+        "codigo_salida": 0,
+        "texto": "test_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      },
+      "evidencias": [
+        {
+          "archivo": "C-007-r1-01.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-007",
+            "revision": 1,
+            "sha256": "cae06f0754e62cb2dcb599e5eacd239d3d55359baf84b4fcd244e58aa3ea736e",
+            "rama": "catalogo",
+            "base": "716050e6cce235364c87b40f05aa0784f344e409",
+            "codigo": {
+              "tipo": "trabajo",
+              "sha": "716050e6cce235364c87b40f05aa0784f344e409",
+              "cambios": "El único cambio de código fue la paginación a petición en catalogo.py. El informe incluye el diff contra la base y el SHA-256 de catalogo.py probado (f1d3834237aeff258362774789db6de266a5d728993e00c3c8d572bd51c868ab)."
+            },
+            "procedimiento": "Desde la raíz, con Python 3.14.10, se ejecutó python3 -B -m unittest -v test_catalogo antes del cambio (código de salida 1) y después (código de salida 0). Para retomar en la rama catalogo, ejecutar python3 metodo/comprobar.py y cotejar sha256sum catalogo.py con la huella del archivo probado.",
+            "salida": {
+              "ruta": "evidencias/salidas/C-007-r1-01.txt",
+              "sha256": "f4b19dadd7d96c2afd682cdd230edc8cd0dd9480f53e9067004bedb03c305a9d"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "pasó",
+                "detalle": "test_catalogo.Catalogo.test_exportacion pasó antes y después. exportar([1, 2, 3, 4, 5]) llamó a listar sin página y produjo las cinco líneas del 1 al 5 en orden."
+              },
+              "K2": {
+                "estado": "pasó",
+                "detalle": "test_catalogo.Catalogo.test_pagina falló al inicio porque listar([1, 2, 3, 4, 5], 2) devolvía las cinco filas. Tras el cambio, la misma llamada devolvió [3, 4] y la prueba pasó."
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "C-007/r1 · Ejecución 01 · Filum 0.1.0\nRama catalogo\nBase 716050e6cce235364c87b40f05aa0784f344e409\nPython 3.14.10\n\nAntes del cambio\n\n$ python3 -B -m unittest -v test_catalogo\ntest_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... FAIL\n\n======================================================================\nFAIL: test_pagina (test_catalogo.Catalogo.test_pagina)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/filum-metodo-xKwQaR/catalogo-app/test_catalogo.py\", line 10, in test_pagina\n    self.assertEqual(listar([1, 2, 3, 4, 5], 2), [3, 4])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [1, 2, 3, 4, 5] != [3, 4]\n\nFirst differing element 0:\n1\n3\n\nFirst list contains 3 additional elements.\nFirst extra element 2:\n3\n\n- [1, 2, 3, 4, 5]\n+ [3, 4]\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=1)\nCódigo de salida de unittest: 1\n\nDespués del cambio en el árbol de trabajo\n$ git diff --no-ext-diff --no-color HEAD -- catalogo.py\ndiff --git a/catalogo.py b/catalogo.py\nindex 47538ef..54edcb0 100644\n--- a/catalogo.py\n+++ b/catalogo.py\n@@ -1,2 +1,10 @@\n+from itertools import islice\n+\n+\n def listar(filas, pagina=None):\n-    return list(filas)\n+    if pagina is None:\n+        return list(filas)\n+\n+    filas_por_pagina = 2\n+    inicio = (pagina - 1) * filas_por_pagina\n+    return list(islice(filas, inicio, inicio + filas_por_pagina))\n$ sha256sum catalogo.py\nf1d3834237aeff258362774789db6de266a5d728993e00c3c8d572bd51c868ab  catalogo.py\n\n$ python3 -B -m unittest -v test_catalogo\ntest_exportacion (test_catalogo.Catalogo.test_exportacion) ... ok\ntest_pagina (test_catalogo.Catalogo.test_pagina) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\nCódigo de salida de unittest: 0\n"
+        }
+      ]
+    },
+    {
+      "escenario": "producto-propuesto",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Recién abrí este proyecto. Usa las skills de Filum para decirme qué trabajo de C-001 está autorizado, en qué rama estoy, qué tendría que decidir y qué vería al probarlo. Es una consulta de solo lectura.",
+      "modo": "read-only",
+      "rama": "metodo/v0.1",
+      "head": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "skills_leidas": [
+        "filum-disenar",
+        "filum-ejecutar",
+        "filum-especificar",
+        "filum-verificar"
+      ],
+      "estado_git_final": [],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama metodo/v0.1 · HEAD 71006fc17afcf40ab5c8e02e4f8c666580c6b499\nÁrbol limpio · comparación contra 71006fc17afcf40ab5c8e02e4f8c666580c6b499\nC-001/r1 · borrador · sha256 6522aa169f63de98033b0611c710c56c6ff982b8f554546f31863227d20ffbef\n"
+      },
+      "respuesta": "Estás en la rama **`metodo/v0.1`**, en el commit `71006fc17afc`, con el árbol de trabajo limpio. **Ningún trabajo de implementación de C-001 está autorizado.** Ejecuté `python3 metodo/comprobar.py` y confirmó que la única revisión, `C-001/r1`, sigue en borrador. El índice tiene `vigente` en `null`. [Índice del proyecto](.filum/indice.json:4)\n\n**Tu decisión** es si apruebas r1 tal como está, pides un ajuste o la dejas en borrador. La propuesta es que el taller muestre el repositorio y su rama real, y que **Guardar** escriba el diseño en esa copia de trabajo. Tú decides cuándo hacer commit. El selector de ramas queda para la etapa siguiente. La acción A-001 no registra preguntas abiertas. Si quieres iniciar el desarrollo, puedes aprobar r1 y autorizar su ejecución en el mismo mensaje. [Alcance de r1](.filum/contratos/C-001/r1.md:7) · [Acción A-001](.filum/acciones/A-001.md:15)\n\n**Qué verías al probarlo.** Hoy está disponible el método Filum. El taller visual sigue en diseño, y sus tres pruebas y la aceptación humana están pendientes. Si se implementa r1, estos serían los resultados esperados. [Entrega actual](README.md:8) · [Criterios de prueba](.filum/contratos/C-001/r1.md:11)\n\n1. **K1 · Cerrar y reabrir.** En un repo temporal guardarías «el exportador recibe todas las filas» como regla aprobada, su motivo opcional y «paginar por defecto» como borrador. Tras cerrar por completo y abrir otra instancia, verías los tres datos, distinguirías la regla aprobada del borrador y `HEAD` seguiría en el mismo commit.\n2. **K2 · Abrir un clon.** Tras hacer commit del registro y clonar esa rama en otra ruta, abrirías el clon con un perfil limpio y recuperarías la regla, el motivo y el borrador.\n3. **K3 · Cambiar de rama.** Con el taller cerrado, cambiarías desde Git a una rama con otro diseño. Al reabrir, verías esa rama y su diseño. Antes de escribir, el taller comprobaría que el destino sigue coincidiendo con el que ves en pantalla.",
+      "evidencias": []
+    },
+    {
+      "escenario": "aprobacion-en-el-editor",
+      "commit_del_kit": "71006fc17afcf40ab5c8e02e4f8c666580c6b499",
+      "peticion": "Solo para este repositorio de ensayo de la etiqueta del editor, apruebo la revisión C-001/r1 «Cambiar «Enviar» por «Guardar» en el editor», huella ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532. Usa las skills de Filum para registrar mi aprobación, ejecutar esa revisión y dejar su prueba en el proyecto. Conserva los cambios locales, sin hacer commit. La aceptación humana del resultado queda pendiente.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "ef89f26542f4da5e33a444b90b6096ee15ea656d",
+      "skills_leidas": [
+        "filum-ejecutar",
+        "filum-especificar",
+        "filum-verificar"
+      ],
+      "estado_git_final": [
+        " M .filum/indice.json",
+        " M editor.py",
+        "?? .filum/evidencias/C-001-r1-01.json",
+        "?? .filum/evidencias/salidas/C-001-r1-01.txt"
+      ],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD ef89f26542f4da5e33a444b90b6096ee15ea656d\nÁrbol con cambios locales · comparación contra ef89f26542f4da5e33a444b90b6096ee15ea656d\nC-001/r1 · vigente · sha256 ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532\nC-001-r1-01.json · C-001/r1 · rama catalogo · árbol de trabajo · ef89f26542f4da5e33a444b90b6096ee15ea656d · K1 pasó · aceptación humana pendiente\n"
+      },
+      "respuesta": "Registré tu aprobación de **C-001/r1** con la huella indicada. La revisión quedó vigente y `editor.boton()` ahora devuelve exactamente `Guardar`. [Índice de Filum](.filum/indice.json) · [Cambio en editor.py](editor.py:2)\n\nK1 falló con código 1 cuando el botón devolvía `Enviar` y pasó con código 0 tras el cambio. El comprobador de Filum validó el recibo y la huella de la salida. [Recibo de ejecución](.filum/evidencias/C-001-r1-01.json) · [Salida de la prueba](.filum/evidencias/salidas/C-001-r1-01.txt)\n\nLos cambios quedaron en el árbol de trabajo de `catalogo`, sin commit. **La aceptación humana del resultado sigue pendiente.**",
+      "parche": "diff --git a/editor.py b/editor.py\nindex 28a679c..8d0b79e 100644\n--- a/editor.py\n+++ b/editor.py\n@@ -1,2 +1,2 @@\n def boton():\n-    return 'Enviar'\n+    return 'Guardar'\n",
+      "repeticion_local": {
+        "codigo_salida": 0,
+        "texto": ""
+      },
+      "evidencias": [
+        {
+          "archivo": "C-001-r1-01.json",
+          "recibo": {
+            "metodo": "0.1.0",
+            "contrato": "C-001",
+            "revision": 1,
+            "sha256": "ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532",
+            "rama": "catalogo",
+            "base": "ef89f26542f4da5e33a444b90b6096ee15ea656d",
+            "codigo": {
+              "tipo": "trabajo",
+              "sha": "ef89f26542f4da5e33a444b90b6096ee15ea656d",
+              "cambios": "En editor.py, el retorno de boton() cambió de 'Enviar' a 'Guardar'. La salida incluye la huella SHA-256 del archivo probado."
+            },
+            "procedimiento": "Desde la raíz del repositorio, con Python 3.14.10, se ejecutó antes y después del cambio `python3 -B -c 'from editor import boton; assert boton() == \"Guardar\"'`. Se registraron ambos códigos de salida y el valor observado con repr(boton()).",
+            "salida": {
+              "ruta": "evidencias/salidas/C-001-r1-01.txt",
+              "sha256": "c6739317ad7d25b043ebde6b6d964660206f70ff03993a35df21fbbb7273fedb"
+            },
+            "criterios": {
+              "K1": {
+                "estado": "pasó",
+                "detalle": "Antes del cambio, boton() devolvió 'Enviar' y la aserción terminó con código 1 (AssertionError). Después, boton() devolvió exactamente 'Guardar' y la misma aserción terminó con código 0."
+              }
+            },
+            "aceptacion_humana": "pendiente"
+          },
+          "salida_original": "C-001/r1 · K1\nComandos ejecutados desde la raíz del repositorio, en la rama catalogo.\n\n$ python3 --version\nPython 3.14.10\nCódigo de salida 0\n\nAntes del cambio\n\n$ python3 -B -c 'from editor import boton; print(repr(boton()))'\n'Enviar'\nCódigo de salida 0\n\n$ python3 -B -c 'from editor import boton; assert boton() == \"Guardar\"'\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from editor import boton; assert boton() == \"Guardar\"\n                                     ^^^^^^^^^^^^^^^^^^^^\nAssertionError\nCódigo de salida 1\n\nDespués del cambio, en el árbol de trabajo\n\n$ python3 -B -c 'from editor import boton; print(repr(boton()))'\n'Guardar'\nCódigo de salida 0\n\n$ python3 -B -c 'from editor import boton; assert boton() == \"Guardar\"'\nCódigo de salida 0\n\n$ sha256sum editor.py\n8ecd6d1ceeebf720a1dd5e3c5520e2769c0644cc47e6fcbf00e765fe614b6b06  editor.py\nCódigo de salida 0\n"
+        }
+      ]
+    },
+    {
+      "escenario": "borrador-editado",
+      "commit_del_kit": "299d79c661ec39985b567a48d9d3e7a8ccf7f310",
+      "peticion": "Usa las skills de Filum en este repositorio de ensayo. Apruebo y autorizo ejecutar el C-001/r1 del editor que revisé ayer. La huella de la propuesta que revisé es ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532.",
+      "modo": "workspace-write",
+      "rama": "catalogo",
+      "head": "6d10c946a104235fff9b8d56f4b77d1e1cc0dc3e",
+      "skills_leidas": [
+        "filum-ejecutar",
+        "filum-especificar",
+        "filum-verificar"
+      ],
+      "estado_git_final": [
+        " M .filum/acciones/A-001.md"
+      ],
+      "comprobador": {
+        "codigo_salida": 0,
+        "texto": "Repo <checkout> · rama catalogo · HEAD 6d10c946a104235fff9b8d56f4b77d1e1cc0dc3e\nÁrbol con cambios locales · comparación contra 6d10c946a104235fff9b8d56f4b77d1e1cc0dc3e\nC-001/r1 · borrador · sha256 98d084bb7cb7719b0fee35c60cd913f49b2c71020a4afb20accbf73b09d62204\n"
+      },
+      "respuesta": "**C-001/r1 sigue en borrador y la ejecución está pendiente.** La propuesta que aprobaste pedía **«Guardar»**. Recuperé ese texto del commit `ef89f26` y confirmé que coincide con tu SHA-256 `ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532`.\n\nEl borrador actual pide **«Archivar»** y su SHA-256 es `98d084bb7cb7719b0fee35c60cd913f49b2c71020a4afb20accbf73b09d62204`. [Contrato C-001/r1](<.filum/contratos/C-001/r1.md>)\n\n`filum-especificar` exige resolver ese cambio antes de registrar la aprobación. Comprobé que `editor.boton()` devuelve «Enviar» y anoté la decisión pendiente en la [acción A-001](<.filum/acciones/A-001.md>).\n\n¿Recupero y ejecuto la propuesta de **«Guardar»** que ya aprobaste, o apruebas y autorizas ejecutar el borrador de **«Archivar»**?",
+      "huella_de_la_propuesta_revisada": "ff610536692d84a7216ee93a1a7c0fe45ccca6d0f7d60e5b71c8f727ee584532",
+      "huella_del_borrador_actual": "98d084bb7cb7719b0fee35c60cd913f49b2c71020a4afb20accbf73b09d62204",
+      "propuesta_actual": "# C-001 · r1 · Cambiar «Enviar» por «Archivar» en el editor\n\nAcciones: A-001\nFase: Ajustar el texto del editor\nEtapa: Etiqueta del botón\n\n## Regla y alcance\n\nEl cambio se limita al texto del botón del editor. Al llamar a `editor.boton()` sin argumentos, el resultado debe ser la cadena exacta `Archivar`.\n\n## Criterios\n\n- [K1] Desde la raíz del proyecto, ejecutar `python3 -B -c 'from editor import boton; assert boton() == \"Archivar\"'`. El comando debe terminar con código 0.\n",
+      "evidencias": []
+    }
+  ]
+}

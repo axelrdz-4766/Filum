@@ -1,0 +1,56 @@
+:root {font:15px/1.45 system-ui; color:#302940; background:#fdfcff}
+* {box-sizing:border-box}
+body {margin:0; background-image:radial-gradient(#e1daef 1px,transparent 1px); background-size:19px 19px; min-height:100dvh; display:grid; place-items:center}
+main {width:min(36rem,90vw); margin:1.5rem 0; padding:1.6rem; background:#fffffffa; border:1px solid #e1ddec; border-radius:20px; box-shadow:0 10px 36px #4223610c}
+header {display:flex; justify-content:space-between; align-items:center; gap:.8rem; margin-bottom:1.3rem}
+.boceto {width:36%; color:#58447b}
+h1 {color:#39304f; margin:0}
+.firma {display:block; width:103px;}
+p,code {font-size:.86rem; margin:.5rem 0; color:#645d73; overflow-wrap:anywhere}
+h2 {font-size:.87rem; color:#696075; margin:1.4rem 0 .25rem}
+#opciones {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem}
+button {font:inherit; font-size:.96rem;text-align:left; border:1px solid #dfdaec; border-radius:12px; background:#fff; padding:.9rem; color:inherit; cursor:pointer}
+button span {display:block; font-size:.81rem; color:#665d77}
+button[data-op=nuevo] {background:#eee9ff; color:#493878; border-color:#d0c3f6}
+button:hover,button:focus-visible {background:#f6f2ff; border-color:#9379ce}
+#lista button {display:flex; justify-content:space-between; gap:.8rem; width:100%; border-width:0 0 1px; border-radius:0; padding:.6rem .2rem; overflow-wrap:anywhere}
+#lista button strong {flex:none; max-width:55%; font-weight:600}
+#lista button span {min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden}
+summary {cursor:pointer;font-size:.86rem;color:#544578;margin-top:1rem}
+code {display:block;padding:.5rem;background:#f5f1fc;border-radius:.5rem}
+@media(max-width:480px){main{padding:1rem}.boceto{display:none}#opciones{grid-template-columns:1fr}}
+main {margin:14px auto;padding:22px 25px;border-radius:18px;}
+header {margin-bottom:14px;}
+#opciones {gap:9px;}
+#opciones button {padding:11px 14px;}
+.ejemplo {display:flex;align-items:center;width:100%;gap:12px;margin-top:12px;padding:10px 14px;color:#553f91;background:#f8f6ff;border-color:#e1d9f4;}
+.ejemplo b {font-size:.93rem;color:#513b8c;}
+.ejemplo i {margin-left:auto;font:1.25rem system-ui;}
+.ejemplo svg {flex:none;}
+.practica[open] {margin:12px 0 0;padding:12px 14px;background:#f8f6ff;border-radius:12px;overflow-wrap:anywhere}
+.practica[open] summary {margin-top:0;font-weight:600}
+.practica button {padding:8px 12px;color:#493878;font-size:.88rem;font-weight:600}
+.practica[open] p {line-height:1.5;margin:9px 0 12px}
+button:focus-visible,summary:focus-visible {outline:2px solid #6748bb;outline-offset:3px;}
+button:disabled {cursor:progress;}
+#estado:empty, #errorInicio:empty {display:none;}
+#errorInicio:not(:empty) {
+  color:#842443;background:#fff2f5;border-left:3px solid #b84265;border-radius:6px;
+  margin:10px 0 0;padding:9px 12px;scroll-margin-block:12px;
+}
+#recientes h2 {margin-top:14px;}
+#lista button {min-height:36px;}
+@media(max-width:480px){main{padding:16px;}}
+@media(prefers-reduced-motion:no-preference){
+ .boceto .tinta {animation:recorrer .92s cubic-bezier(.22,.63,.29,1) both;stroke-dasharray:1;}
+ button {transition:background .14s,border-color .14s,translate .14s;}
+ button:active {translate:0 1px;}
+ .ejemplo i,.ejemplo svg {transition:transform .18s ease-out;}
+ .ejemplo:hover i {transform:translateX(3px);}
+ .ejemplo:hover svg {transform:rotate(-7deg);}
+}
+@keyframes recorrer {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.idioma {display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#58447b;font-size:.84rem}
+.idioma select {font:inherit;background:white;border:1px solid #dfdaec;border-radius:8px;padding:6px;color:inherit}
+.idioma select:focus-visible {outline:2px solid #6748bb;outline-offset:2px}

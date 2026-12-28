@@ -1,0 +1,37 @@
+name: Probar Claude Code
+description: Cuenta cómo resultó la conexión con Claude Code, incluso si todo funcionó.
+title: "[Claude Code] "
+labels: ["beta", "claude-code"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Guía de la prueba](https://github.com/axelrdz-4766/Filum/blob/main/docs/conexiones.md#el-chat-de-tu-proyecto).
+        Usa un proyecto de práctica. Omite claves, enlaces de conexión, capturas sensibles y conversaciones completas.
+  - type: dropdown
+    id: conexion
+    attributes:
+      label: ¿Cómo usaste Claude Code?
+      options:
+        - Desde el chat conectado por MCP
+        - Desde los botones de Filum
+        - De ambas formas
+        - No pude conectarlo
+        - No estoy seguro
+    validations:
+      required: true
+  - type: input
+    id: versiones
+    attributes:
+      label: Sistema y versiones de Claude Code y Filum, si las conoces
+  - type: textarea
+    id: resultado
+    attributes:
+      label: ¿Hasta dónde llegaste y qué ocurrió?
+      description: ¿Reconoció tu selección? ¿Apareció la propuesta en la misma pizarra? ¿Esperó a que aprobaras en modo Controlado?
+    validations:
+      required: true
+  - type: textarea
+    id: comprobacion
+    attributes:
+      label: Si ejecutaste un cambio, ¿coincidió el recibo con el resultado real?

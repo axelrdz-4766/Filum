@@ -1,0 +1,1538 @@
+{
+  "raices": [
+    "actualizar"
+  ],
+  "acciones": {
+    "actualizar": {
+      "id": "actualizar",
+      "nombre": "Actualizar mapa",
+      "entrada": "Pulsar Actualizar mapa",
+      "resultado": "Mostrar el estado y el mapa disponible",
+      "certeza": "observado",
+      "fuentes": [
+        {
+          "ruta": "web/beta.ts",
+          "linea": 116,
+          "rol": "responsable",
+          "simbolo": "iniciarMapeo",
+          "huella": "daaf15779f74b70c918d4b66a8e2bbc47a6a98b7b4a33ceb5064ad3ca2dc7289"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 546,
+          "rol": "responsable",
+          "simbolo": "mapear",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        },
+        {
+          "ruta": "src/codex.rs",
+          "linea": 325,
+          "rol": "responsable",
+          "simbolo": "iniciar_mapa",
+          "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+        },
+        {
+          "ruta": "src/mapa.rs",
+          "linea": 187,
+          "rol": "responsable",
+          "simbolo": "iniciar",
+          "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 556,
+          "rol": "responsable",
+          "simbolo": "aviso",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        }
+      ],
+      "subacciones": [
+        "avance"
+      ],
+      "flujo": {
+        "inicio": "actualizar0",
+        "pasos": [
+          {
+            "id": "actualizar0",
+            "nombre": "Pulsar Actualizar mapa",
+            "tipo": "accion",
+            "actor": "Persona",
+            "fuentes": [
+              {
+                "ruta": "web/beta.ts",
+                "linea": 116,
+                "rol": "responsable",
+                "simbolo": "iniciarMapeo",
+                "huella": "daaf15779f74b70c918d4b66a8e2bbc47a6a98b7b4a33ceb5064ad3ca2dc7289"
+              }
+            ]
+          },
+          {
+            "id": "actualizar1",
+            "nombre": "Mostrar «Preparando el mapa…»",
+            "tipo": "accion"
+          },
+          {
+            "id": "actualizar2",
+            "nombre": "Solicitar el reconocimiento automático",
+            "tipo": "accion",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 546,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 548,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "actualizar3",
+            "nombre": "¿Cambió la versión de fuentes?",
+            "tipo": "decision",
+            "regla": "El motor compara la versión de fuentes de esta copia con la del último inventario guardado.",
+            "actor": "Motor de mapeo",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 187,
+                "rol": "responsable",
+                "simbolo": "iniciar",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              }
+            ]
+          },
+          {
+            "id": "actualizar4",
+            "nombre": "Registrar la nueva revisión de fuentes",
+            "tipo": "accion",
+            "regla": "Si existe un inventario anterior, el motor reabre las fuentes, entradas y acciones afectadas. En el primer reconocimiento registra directamente el inventario.",
+            "actor": "Motor de mapeo",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 189,
+                "rol": "responsable",
+                "simbolo": "actualizar",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 207,
+                "rol": "responsable",
+                "simbolo": "iniciar",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              }
+            ]
+          },
+          {
+            "id": "actualizar5",
+            "nombre": "¿Falta trabajo y se puede iniciar?",
+            "tipo": "decision",
+            "regla": "El arranque automático exige trabajo pendiente y que esta copia no tenga ya un mapeador activo para ese documento."
+          },
+          {
+            "id": "actualizar6",
+            "nombre": "Reconocer por lotes con Codex",
+            "tipo": "accion"
+          },
+          {
+            "id": "actualizar7",
+            "nombre": "Consultar el avance",
+            "tipo": "accion",
+            "accion": "avance",
+            "regla": "El temporizador consulta el trabajo por separado. La respuesta inicial del POST ya puede mostrar el estado de esta visita.",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "actualizar8",
+            "nombre": "Mostrar el estado del reconocimiento",
+            "tipo": "resultado",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "preparar-trabajo",
+            "nombre": "¿Puede el servicio preparar el trabajo?",
+            "tipo": "decision",
+            "regla": "El servicio confirma la rama enviada. La lectura del inventario y la escritura del trabajo también pueden devolver un error.",
+            "actor": "Servicio de mapeo",
+            "fuentes": [
+              {
+                "ruta": "src/codex.rs",
+                "linea": 325,
+                "rol": "responsable",
+                "simbolo": "iniciar_mapa",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              },
+              {
+                "ruta": "src/codex.rs",
+                "linea": 327,
+                "rol": "responsable",
+                "simbolo": "iniciar_mapa",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              }
+            ]
+          },
+          {
+            "id": "recibir-respuesta",
+            "nombre": "¿Se recibió la respuesta para esta visita?",
+            "tipo": "decision",
+            "regla": "La pizarra espera la petición. Solo presenta la respuesta si siguen abiertos el documento y la visita originales."
+          },
+          {
+            "id": "documento-del-error",
+            "nombre": "¿Sigue abierto el documento que lo pidió?",
+            "tipo": "decision",
+            "regla": "Antes de presentar el fallo inicial, el manejador compara el documento actual con el de la petición."
+          },
+          {
+            "id": "avisar-fallo",
+            "nombre": "Mostrar el motivo y habilitar Actualizar mapa",
+            "tipo": "resultado",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 555,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 556,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "conservar-visita",
+            "nombre": "Conservar el documento que está abierto",
+            "tipo": "resultado"
+          },
+          {
+            "id": "temporizador",
+            "nombre": "Transcurren 1.300 ms",
+            "tipo": "accion",
+            "actor": "Navegador",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 587,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ],
+        "relaciones": [
+          {
+            "id": "actualizarr0",
+            "desde": "actualizar0",
+            "hasta": "actualizar1",
+            "tipo": "secuencia",
+            "etiqueta": "",
+            "fuentes": [
+              {
+                "ruta": "web/beta.ts",
+                "linea": 116,
+                "huella": "daaf15779f74b70c918d4b66a8e2bbc47a6a98b7b4a33ceb5064ad3ca2dc7289",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 544,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr1",
+            "desde": "actualizar1",
+            "hasta": "actualizar2",
+            "tipo": "secuencia",
+            "etiqueta": "",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 544,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 548,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr2",
+            "desde": "actualizar2",
+            "hasta": "preparar-trabajo",
+            "tipo": "secuencia",
+            "etiqueta": "POST /api/mapa/iniciar",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 546,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "src/codex.rs",
+                "linea": 325,
+                "rol": "responsable",
+                "simbolo": "confirmar_rama",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr3",
+            "desde": "actualizar3",
+            "hasta": "actualizar4",
+            "tipo": "secuencia",
+            "etiqueta": "Sí",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 187,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 189,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr4",
+            "desde": "actualizar3",
+            "hasta": "actualizar5",
+            "tipo": "secuencia",
+            "etiqueta": "No",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 187,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 215,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr5",
+            "desde": "actualizar4",
+            "hasta": "actualizar5",
+            "tipo": "secuencia",
+            "etiqueta": "",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 189,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 215,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr6",
+            "desde": "actualizar5",
+            "hasta": "actualizar6",
+            "tipo": "secuencia",
+            "etiqueta": "Sí",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 215,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 223,
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr7",
+            "desde": "actualizar5",
+            "hasta": "recibir-respuesta",
+            "tipo": "secuencia",
+            "etiqueta": "No",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 237,
+                "rol": "responsable",
+                "simbolo": "estado",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr8",
+            "desde": "actualizar6",
+            "hasta": "recibir-respuesta",
+            "tipo": "secuencia",
+            "etiqueta": "Trabajo en segundo plano",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 237,
+                "rol": "responsable",
+                "simbolo": "estado",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "actualizarr9",
+            "desde": "actualizar7",
+            "hasta": "actualizar8",
+            "tipo": "secuencia",
+            "etiqueta": "Respuesta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "trabajo-preparado",
+            "desde": "preparar-trabajo",
+            "hasta": "actualizar3",
+            "tipo": "secuencia",
+            "etiqueta": "Rama y acceso válidos",
+            "fuentes": [
+              {
+                "ruta": "src/codex.rs",
+                "linea": 325,
+                "rol": "responsable",
+                "simbolo": "confirmar_rama",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 172,
+                "rol": "responsable",
+                "simbolo": "reconocer",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 187,
+                "rol": "responsable",
+                "simbolo": "iniciar",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              }
+            ]
+          },
+          {
+            "id": "trabajo-imposible",
+            "desde": "preparar-trabajo",
+            "hasta": "documento-del-error",
+            "tipo": "secuencia",
+            "etiqueta": "Rama o acceso al trabajo fallidos",
+            "fuentes": [
+              {
+                "ruta": "src/codex.rs",
+                "linea": 325,
+                "rol": "responsable",
+                "simbolo": "confirmar_rama",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              },
+              {
+                "ruta": "src/registro.rs",
+                "linea": 133,
+                "rol": "responsable",
+                "simbolo": "confirmar_rama",
+                "huella": "9fa41e2b1355c8fea04df5f98439ab36adeabce8000cdfcaf8f61abb54dc4c86"
+              },
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 213,
+                "rol": "responsable",
+                "simbolo": "escribir",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "misma-visita",
+            "desde": "recibir-respuesta",
+            "hasta": "actualizar8",
+            "tipo": "secuencia",
+            "etiqueta": "Respuesta de esta visita",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "nueva-visita",
+            "desde": "recibir-respuesta",
+            "hasta": "conservar-visita",
+            "tipo": "secuencia",
+            "etiqueta": "Cambió el documento o la visita",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "respuesta-fallida",
+            "desde": "recibir-respuesta",
+            "hasta": "documento-del-error",
+            "tipo": "secuencia",
+            "etiqueta": "Error al recibir la respuesta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 546,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "error-visible",
+            "desde": "documento-del-error",
+            "hasta": "avisar-fallo",
+            "tipo": "secuencia",
+            "etiqueta": "Documento original",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 555,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 556,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "error-ajeno",
+            "desde": "documento-del-error",
+            "hasta": "conservar-visita",
+            "tipo": "secuencia",
+            "etiqueta": "Otro documento",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "consultar-periodicamente",
+            "desde": "temporizador",
+            "hasta": "actualizar7",
+            "tipo": "secuencia",
+            "etiqueta": "Consulta periódica independiente",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 587,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ],
+        "lectura": [
+          "actualizar0",
+          "actualizar2",
+          "preparar-trabajo",
+          "actualizar3",
+          "actualizar8"
+        ],
+        "desenlaces": [
+          {
+            "clase": "error",
+            "condicion": "Falló el inicio y el documento original sigue abierto. Se muestra el motivo y el botón queda disponible.",
+            "paso": "avisar-fallo",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 555,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 556,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "sin_cambio",
+            "condicion": "La respuesta pertenece a una visita anterior o el error llegó después de cambiar de documento.",
+            "paso": "conservar-visita",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 553,
+                "rol": "responsable",
+                "simbolo": "mapear",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "efecto",
+            "condicion": "El servicio devolvió el trabajo a la visita activa. El subflujo de avance determina qué se presenta.",
+            "paso": "actualizar8",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 551,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ]
+      },
+      "controles": [
+        "Mapear repo",
+        "Actualizar mapa"
+      ],
+      "decisiones": [],
+      "proposito": "Iniciar o retomar el reconocimiento del repositorio."
+    },
+    "avance": {
+      "id": "avance",
+      "nombre": "Ver avanzar el reconocimiento",
+      "entrada": "Consultar el estado del trabajo",
+      "resultado": "Mostrar el mapa y ofrecer guardarlo",
+      "certeza": "observado",
+      "fuentes": [
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 572,
+          "rol": "responsable",
+          "simbolo": "seguirMapa",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        },
+        {
+          "ruta": "src/codex.rs",
+          "linea": 345,
+          "rol": "responsable",
+          "simbolo": "estado_mapa",
+          "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 491,
+          "rol": "responsable",
+          "simbolo": "estable",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 507,
+          "rol": "responsable",
+          "simbolo": "aviso",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        }
+      ],
+      "subacciones": [],
+      "flujo": {
+        "inicio": "avance0",
+        "pasos": [
+          {
+            "id": "avance0",
+            "nombre": "Consultar el estado del trabajo",
+            "tipo": "accion",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "avance1",
+            "nombre": "¿Sigue en curso?",
+            "tipo": "decision",
+            "regla": "El trabajo en curso actualiza el indicador de progreso. El taller vuelve a consultar periódicamente."
+          },
+          {
+            "id": "avance2",
+            "nombre": "Mostrar el progreso",
+            "tipo": "accion"
+          },
+          {
+            "id": "avance3",
+            "nombre": "¿Se recibió un mapa?",
+            "tipo": "decision",
+            "regla": "Un trabajo terminado puede traer solo estado. El servidor omite el mapa si la revisión coincide con la consultada.",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "src/codex.rs",
+                "linea": 345,
+                "rol": "responsable",
+                "simbolo": "estado_mapa",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "avance4",
+            "nombre": "Mostrar el estado disponible",
+            "tipo": "resultado"
+          },
+          {
+            "id": "avance5",
+            "nombre": "Mostrar el mapa y ofrecer guardarlo",
+            "tipo": "resultado",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 502,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 507,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "respuesta-avance",
+            "nombre": "¿Se puede presentar la respuesta?",
+            "tipo": "decision",
+            "regla": "La respuesta debe pertenecer al documento y a su visita. Una petición fallida puede reactivar el botón si seguía ocupado."
+          },
+          {
+            "id": "hay-trabajo",
+            "nombre": "¿Ya existe un trabajo para este documento?",
+            "tipo": "decision",
+            "regla": "El estado disponible indica que todavía no se ha iniciado un reconocimiento en esta copia.",
+            "actor": "Servicio de mapeo",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 161,
+                "rol": "responsable",
+                "simbolo": "consultar_estado",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "src/codex.rs",
+                "linea": 340,
+                "rol": "responsable",
+                "simbolo": "estado_mapa",
+                "huella": "eb55320dcf8ba526057ac128246535312ac70cf316f0cd84b35e911927ba6730"
+              }
+            ]
+          },
+          {
+            "id": "fallo-ocupado",
+            "nombre": "¿Sigue el botón ocupado en la misma visita?",
+            "tipo": "decision",
+            "regla": "La consulta de avance muestra el error si su documento y su visita siguen activos y el botón está deshabilitado."
+          },
+          {
+            "id": "avisar-consulta",
+            "nombre": "Mostrar el error de la consulta y habilitar el botón",
+            "tipo": "resultado"
+          },
+          {
+            "id": "ignorar-consulta",
+            "nombre": "Dejar la vista como está",
+            "tipo": "resultado"
+          },
+          {
+            "id": "comprobar-contenido",
+            "nombre": "¿Trae acciones y versión el mapa?",
+            "tipo": "decision",
+            "regla": "El mapa recibido necesita versión y al menos una acción para que el taller lo incorpore."
+          },
+          {
+            "id": "comparar-contenido",
+            "nombre": "¿Cambió el contenido del mapa?",
+            "tipo": "decision",
+            "regla": "El taller aplica los ajustes humanos, completa los campos opcionales y compara el contenido con las claves ordenadas.",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "mismo-mapa",
+            "nombre": "Conservar el dibujo sin pedir que se guarde",
+            "tipo": "resultado",
+            "regla": "Se actualiza el indicador del trabajo. El dibujo conserva su estado de guardado anterior.",
+            "actor": "Pizarra",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ],
+        "relaciones": [
+          {
+            "id": "avancer0",
+            "desde": "avance0",
+            "hasta": "respuesta-avance",
+            "tipo": "secuencia",
+            "etiqueta": "Consultar estado",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 573,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "avancer1",
+            "desde": "avance1",
+            "hasta": "avance2",
+            "tipo": "secuencia",
+            "etiqueta": "Sí",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 528,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "avancer2",
+            "desde": "avance2",
+            "hasta": "avance0",
+            "tipo": "secuencia",
+            "etiqueta": "Próxima consulta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 572,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "avancer3",
+            "desde": "avance1",
+            "hasta": "avance3",
+            "tipo": "secuencia",
+            "etiqueta": "No",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 528,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "avancer4",
+            "desde": "avance3",
+            "hasta": "avance4",
+            "tipo": "secuencia",
+            "etiqueta": "No",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5",
+                "rol": "responsable"
+              }
+            ]
+          },
+          {
+            "id": "avancer5",
+            "desde": "avance3",
+            "hasta": "comprobar-contenido",
+            "tipo": "secuencia",
+            "etiqueta": "Con mapa",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 478,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "visita-vigente",
+            "desde": "respuesta-avance",
+            "hasta": "hay-trabajo",
+            "tipo": "secuencia",
+            "etiqueta": "Respuesta vigente",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 573,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 527,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "visita-anterior",
+            "desde": "respuesta-avance",
+            "hasta": "ignorar-consulta",
+            "tipo": "secuencia",
+            "etiqueta": "Otra visita",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 573,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "consulta-fallida",
+            "desde": "respuesta-avance",
+            "hasta": "fallo-ocupado",
+            "tipo": "secuencia",
+            "etiqueta": "Falló la consulta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 575,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 576,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "error-mapeando",
+            "desde": "fallo-ocupado",
+            "hasta": "avisar-consulta",
+            "tipo": "secuencia",
+            "etiqueta": "Sí",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 576,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 579,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "error-otra-vista",
+            "desde": "fallo-ocupado",
+            "hasta": "ignorar-consulta",
+            "tipo": "secuencia",
+            "etiqueta": "No",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 575,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 576,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "sin-trabajo",
+            "desde": "hay-trabajo",
+            "hasta": "ignorar-consulta",
+            "tipo": "secuencia",
+            "etiqueta": "Todavía no",
+            "fuentes": [
+              {
+                "ruta": "src/mapa.rs",
+                "linea": 161,
+                "rol": "responsable",
+                "simbolo": "consultar_estado",
+                "huella": "190a278815e837e1d94758c6a219b4ab32fea4fe35e7bd36ec7ad8e027cc1191"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 527,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "trabajo-existe",
+            "desde": "hay-trabajo",
+            "hasta": "avance1",
+            "tipo": "secuencia",
+            "etiqueta": "Trabajo registrado",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 527,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 528,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "mapa-incompleto",
+            "desde": "comprobar-contenido",
+            "hasta": "avance4",
+            "tipo": "secuencia",
+            "etiqueta": "Sin versión o sin acciones",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 478,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "contenido-valido",
+            "desde": "comprobar-contenido",
+            "hasta": "comparar-contenido",
+            "tipo": "secuencia",
+            "etiqueta": "Con versión y acciones",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 478,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "contenido-igual",
+            "desde": "comparar-contenido",
+            "hasta": "mismo-mapa",
+            "tipo": "secuencia",
+            "etiqueta": "Es equivalente",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "id": "contenido-nuevo",
+            "desde": "comparar-contenido",
+            "hasta": "avance5",
+            "tipo": "secuencia",
+            "etiqueta": "Hay cambios",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 502,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 507,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ],
+        "lectura": [
+          "avance0",
+          "hay-trabajo",
+          "avance3",
+          "comparar-contenido",
+          "avance5"
+        ],
+        "desenlaces": [
+          {
+            "clase": "error",
+            "condicion": "Falló la consulta mientras el botón estaba ocupado y la visita sigue activa.",
+            "paso": "avisar-consulta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 575,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 579,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "sin_cambio",
+            "condicion": "El servicio aún no tiene un trabajo, cambió la visita o el fallo corresponde a una vista que ya no espera.",
+            "paso": "ignorar-consulta",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 527,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 573,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 576,
+                "rol": "responsable",
+                "simbolo": "seguirMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "efecto",
+            "condicion": "Hay un estado final y falta un mapa utilizable. Se muestra el estado del trabajo.",
+            "paso": "avance4",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 529,
+                "rol": "responsable",
+                "simbolo": "mostrarTrabajo",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 478,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 537,
+                "rol": "responsable",
+                "simbolo": "estadoMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "sin_cambio",
+            "condicion": "El mapa recibido equivale al que ya está abierto tras incorporar los ajustes locales.",
+            "paso": "mismo-mapa",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 491,
+                "rol": "responsable",
+                "simbolo": "estable",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 505,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          },
+          {
+            "clase": "efecto",
+            "condicion": "Hay un mapa distinto. La pizarra muestra los cambios y ofrece guardarlos.",
+            "paso": "avance5",
+            "fuentes": [
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 502,
+                "rol": "responsable",
+                "simbolo": "actualizarMapa",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              },
+              {
+                "ruta": "web/mapa.ts",
+                "linea": 507,
+                "rol": "responsable",
+                "simbolo": "aviso",
+                "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+              }
+            ]
+          }
+        ]
+      },
+      "decisiones": [],
+      "proposito": "Llevar el estado del reconocimiento al documento abierto."
+    }
+  },
+  "responsabilidades": [
+    {
+      "id": "mapa",
+      "nombre": "Mapear el repositorio",
+      "proposito": "Reconocer el proyecto y consultar el avance.",
+      "acciones": [
+        "actualizar",
+        "avance"
+      ]
+    }
+  ],
+  "figuras_interiores": true,
+  "notas_prosa": true,
+  "disposicion_flujo": true,
+  "relaciones": [
+    {
+      "id": "actualizar-consulta-avance",
+      "desde": "actualizar",
+      "hasta": "avance",
+      "tipo": "uso",
+      "etiqueta": "Presenta el trabajo y consulta su avance",
+      "fuentes": [
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 551,
+          "rol": "responsable",
+          "simbolo": "mostrarTrabajo",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 572,
+          "rol": "responsable",
+          "simbolo": "seguirMapa",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        },
+        {
+          "ruta": "web/mapa.ts",
+          "linea": 573,
+          "rol": "responsable",
+          "simbolo": "mostrarTrabajo",
+          "huella": "a92a556f950109d7280507ffcf03576b7ca50768d0ae2f6f59982c2e3841e8f5"
+        }
+      ]
+    }
+  ]
+}

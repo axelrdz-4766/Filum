@@ -1,0 +1,55 @@
+{
+  "id": "cine",
+  "formato": 7,
+  "pasos": [
+    {
+      "id": "pedir",
+      "tipo": "accion",
+      "nombre": "Solicitar entrada",
+      "x": 403,
+      "y": 98
+    },
+    {
+      "id": "cupo",
+      "tipo": "decision",
+      "nombre": "¿Quedan lugares?",
+      "x": 403,
+      "y": 280,
+      "regla": "Se puede reservar cuando queda al menos un lugar."
+    },
+    {
+      "id": "llena",
+      "tipo": "resultado",
+      "nombre": "Mostrar sala llena",
+      "x": 170,
+      "y": 475
+    },
+    {
+      "id": "reservar",
+      "tipo": "resultado",
+      "nombre": "Confirmar reserva",
+      "x": 636,
+      "y": 475
+    }
+  ],
+  "conexiones": [
+    {
+      "id": "mirar",
+      "desde": "pedir",
+      "hasta": "cupo",
+      "etiqueta": "Consultar disponibilidad"
+    },
+    {
+      "id": "no",
+      "desde": "cupo",
+      "hasta": "llena",
+      "etiqueta": "No"
+    },
+    {
+      "id": "si",
+      "desde": "cupo",
+      "hasta": "reservar",
+      "etiqueta": "Sí"
+    }
+  ]
+}

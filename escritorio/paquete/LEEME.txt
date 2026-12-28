@@ -1,0 +1,102 @@
+FILUM  ·  {version}  ·  Piensa en sistemas. Construye con IA.
+English → README.txt
+
+Extrae el ZIP completo en una carpeta nueva. Sal de la versión anterior
+antes de abrir esta. Conserva la carpeta Soporte junto a la aplicación.
+
+{apertura}
+
+PARA PROBAR EL DIBUJO
+
+Abre Ejemplos/Reservar.filum y selecciona «¿Quedan lugares?».
+Sigue cada flecha hasta el resultado. Fuera de un repositorio puedes
+dibujar sin cuenta, Git ni Node.js.
+Guarda una copia de tus pizarras fuera de la carpeta de la aplicación.
+
+Elige Idioma al iniciar o Configuración → Idioma dentro de la pizarra.
+Automático sigue el idioma de la interfaz de tu equipo o navegador.
+Filum usa inglés para idiomas distintos del español. Cambiar de idioma
+conserva las palabras del dibujo, las notas y los mensajes literales.
+
+PARA USAR TU CHAT HABITUAL
+
+1. Abre la misma carpeta de tu proyecto en Filum y en tu editor.
+   Usa una copia de prueba. Para abrir un repositorio necesitas Git.
+   Para mapearlo también necesitas Node.js. Se probó con Node 24.
+   Si acabas de instalarlos, sal de Filum y vuelve a abrirlo.
+   Abre un dibujo o créalo en la carpeta del proyecto.
+
+2. Pulsa MCP local → Conectar mi agente. Elige tu cliente y revisa el
+   proyecto y el acceso. Empieza con Automática por proyecto. Al activar,
+   Filum añade el servidor filum_proyecto y dos controles a tu perfil local.
+   Revisa qué información puede recibir tu proveedor.
+
+3. En Codex Desktop abre Ajustes → Hooks. Revisa los dos controles de
+   Filum antes de confiar en ellos. Ambos deben llamar a turno_filum en
+   filum_proyecto. Abre un chat nuevo en la carpeta de tu código. Si
+   el cliente no reconoce los cambios, reinícialo.
+
+4. Selecciona un paso y pregunta «¿Qué tengo seleccionado?». Si aparece
+   un código, comprueba que coincida en MCP local y pulsa Conectar en
+   la pizarra correcta. Repite la pregunta. Verifica el nombre del archivo,
+   el paso y «El chat consultó la pizarra» antes de pedir una reparación.
+
+   Si el agente controla tu pantalla, abre otra pizarra o empieza a editar
+   por su cuenta, detén la tarea. Comprueba que leyó la selección y que
+   llegaron los controles. Un editor externo puede cambiar código por su
+   cuenta. El permiso de Filum caduca en 30 minutos. Puedes renovarlo,
+   limitarlo a explorar o desconectar el proyecto desde MCP local.
+
+PRUEBA ESTAS PETICIONES
+
+   «Mapea el proyecto aquí y muéstrame dónde falla la reserva».
+   «Amplía esta acción en esta misma pizarra».
+   «Prepara una reparación. Con la sala llena quiero ver un aviso».
+
+En modo Controlado, decir «Dale» en el chat no aprueba el borrador.
+Revisa en la pizarra qué cambia, qué se conserva y en qué carpeta.
+Si quieres seguir en el mismo chat, elige una de estas opciones.
+
+   «Aprobar con pruebas para el chat» permite comprobar el cambio en tu
+   equipo. Usa esta opción sólo si reconoces el proyecto y las órdenes.
+   «Aprobar r1» aprueba sin autorizar pruebas. El número puede cambiar.
+
+Luego vuelve al chat y pide «Arréglalo y ve si funciona». Si esperabas
+pruebas y no aparecen, pídele que las busque antes de aprobar.
+«Aprobar y ejecutar» inicia el trabajo desde Filum en ese momento.
+
+Al terminar pregunta «¿Qué cambió?» y mira Historial → Revisar entrega.
+Reproduce el fallo original. Una prueba distinta puede pasar aunque
+el problema siga ahí. Si el dibujo todavía dice lo anterior, comprueba
+la entrega y actualiza el mapa. Guardar escribe la pizarra en disco.
+
+QUÉ QUEDÓ COMPROBADO
+
+Al revisar un ejemplo, compara la entrada, la unidad y el resultado que
+esperas. Si pediste piezas y la prueba usa kilos, la cobertura es parcial.
+Confirma el ejemplo antes de aprobar. Un resultado pendiente sigue sin
+verificar. Guarda de nuevo al terminar para llevarte el resultado.
+
+Los ejemplos exactos en JavaScript o Python y la opción «Solo comprobar»
+necesitan aislamiento local con Bubblewrap y prlimit en Linux. En otros
+sistemas estas comprobaciones quedan pendientes. Las pruebas ordinarias
+que autorices sí pueden modificar tu proyecto.
+
+Si alguien usa una versión anterior, guarda una copia antes de crear un
+subflujo manual. El formato 10 requiere un lector compatible.
+
+OTRAS FORMAS DE CONECTAR Y VOLVER ATRÁS
+
+Claude Code y Gemini CLI usan controles de sus propios clientes. Para
+Cursor empieza con Filum abierto en modo automático y una sola carpeta.
+Si no llegan los controles, usa un enlace de un solo uso desde MCP local.
+No lo compartas. Caduca a los tres minutos. Con un cliente convencional
+verás «Editor externo disponible». Mantén la revisión humana del cambio.
+El chat dedicado anterior sigue en Nuevo chat → Preparar Codex Desktop.
+Instalar las carpetas de Skills es opcional.
+
+Antes de mover o borrar esta versión, guarda tus dibujos, pulsa
+Desconectar proyecto en cada proyecto y cierra Filum. Para volver a una
+versión anterior, abre su carpeta y la copia del dibujo que guardaste
+antes de actualizar. No sobrescribas un archivo nuevo con un lector antiguo.
+SHA256SUMS contiene las huellas de los archivos de esta distribución.

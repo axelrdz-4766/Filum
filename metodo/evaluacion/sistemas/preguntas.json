@@ -1,0 +1,421 @@
+{
+  "A1": {
+    "familia": "datos",
+    "pregunta": "La dirección tenía solo espacios. Volvieron a introducirla igual desde Corregir. ¿En qué acaba el segundo intento?",
+    "entrada": {
+      "unidades": 1,
+      "eventos": [
+        {
+          "accion": "alta",
+          "direccion": "  "
+        },
+        {
+          "accion": "corregir",
+          "direccion": "   "
+        }
+      ]
+    },
+    "citas": [
+      "datos.mjs:6",
+      "ventanilla.mjs:26"
+    ],
+    "esperado": {
+      "resultado": "falta dirección",
+      "bandeja": "atención",
+      "estado": "por corregir",
+      "unidades": 1,
+      "destino": null,
+      "rotulo": null
+    },
+    "reales": [
+      {
+        "resultado": "falta dirección",
+        "bandeja": "atención",
+        "estado": "por corregir",
+        "via": "ruta",
+        "destino": null,
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 1
+      },
+      {
+        "resultado": "falta dirección",
+        "bandeja": "atención",
+        "estado": "por corregir",
+        "via": "ruta",
+        "destino": null,
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 1
+      }
+    ],
+    "fuentes": [
+      "if (via === \"ruta\" && !direccion) {",
+      "if ([\"falta dirección\", \"esperar\", \"cancelado\"].includes(resultado)) return \"atención\";"
+    ]
+  },
+  "A2": {
+    "familia": "datos",
+    "pregunta": "Se reservó un pedido y la persona cambió de domicilio. ¿Qué pasa con el rótulo al corregir?",
+    "entrada": {
+      "unidades": 2,
+      "eventos": [
+        {
+          "accion": "alta",
+          "direccion": "Pino 4"
+        },
+        {
+          "accion": "reservar"
+        },
+        {
+          "accion": "corregir",
+          "direccion": "  Pino 5 "
+        }
+      ]
+    },
+    "citas": [
+      "datos.mjs:21",
+      "ventanilla.mjs:27"
+    ],
+    "esperado": {
+      "resultado": "reimprimir",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "Pino 5",
+      "rotulo": null
+    },
+    "reales": [
+      {
+        "resultado": "registrado",
+        "bandeja": "registro",
+        "estado": "listo",
+        "via": "ruta",
+        "destino": "Pino 4",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 2
+      },
+      {
+        "resultado": "separado",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Pino 4",
+        "rotulo": "Pino 4",
+        "folio": "N14",
+        "unidades": 1
+      },
+      {
+        "resultado": "reimprimir",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Pino 5",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 1
+      }
+    ],
+    "fuentes": [
+      "if (s.estado === \"reservado\") {",
+      "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+    ]
+  },
+  "B1": {
+    "familia": "almacén",
+    "pregunta": "Quedó un pedido esperando. ¿Qué sucede con la única unidad al reponerla?",
+    "entrada": {
+      "unidades": 0,
+      "eventos": [
+        {
+          "accion": "alta",
+          "via": "mostrador"
+        },
+        {
+          "accion": "reservar"
+        },
+        {
+          "accion": "reponer"
+        }
+      ]
+    },
+    "citas": [
+      "almacen.mjs:16",
+      "ventanilla.mjs:27"
+    ],
+    "esperado": {
+      "resultado": "separado",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "sucursal",
+      "rotulo": "sucursal"
+    },
+    "reales": [
+      {
+        "resultado": "registrado",
+        "bandeja": "registro",
+        "estado": "listo",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 0
+      },
+      {
+        "resultado": "esperar",
+        "bandeja": "atención",
+        "estado": "en espera",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 0
+      },
+      {
+        "resultado": "separado",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": "sucursal",
+        "folio": "N14",
+        "unidades": 0
+      }
+    ],
+    "fuentes": [
+      "return s.estado === \"en espera\" ? reservar(s) : \"repuesto\";",
+      "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+    ]
+  },
+  "B2": {
+    "familia": "almacén",
+    "pregunta": "Después de una reserva, la persona pulsa Cancelar dos veces. ¿A dónde llega el segundo intento y cuánto queda en el almacén?",
+    "entrada": {
+      "unidades": 2,
+      "eventos": [
+        {
+          "accion": "alta",
+          "direccion": "Sauce 8"
+        },
+        {
+          "accion": "reservar"
+        },
+        {
+          "accion": "cancelar"
+        },
+        {
+          "accion": "cancelar"
+        }
+      ]
+    },
+    "citas": [
+      "almacen.mjs:20",
+      "ventanilla.mjs:30"
+    ],
+    "esperado": {
+      "resultado": "cerrado",
+      "bandeja": "registro",
+      "estado": "cancelado",
+      "unidades": 2,
+      "destino": "Sauce 8",
+      "rotulo": null
+    },
+    "reales": [
+      {
+        "resultado": "registrado",
+        "bandeja": "registro",
+        "estado": "listo",
+        "via": "ruta",
+        "destino": "Sauce 8",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 2
+      },
+      {
+        "resultado": "separado",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Sauce 8",
+        "rotulo": "Sauce 8",
+        "folio": "N14",
+        "unidades": 1
+      },
+      {
+        "resultado": "cancelado",
+        "bandeja": "atención",
+        "estado": "cancelado",
+        "via": "ruta",
+        "destino": "Sauce 8",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 2
+      },
+      {
+        "resultado": "cerrado",
+        "bandeja": "registro",
+        "estado": "cancelado",
+        "via": "ruta",
+        "destino": "Sauce 8",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 2
+      }
+    ],
+    "fuentes": [
+      "if ([\"en camino\", \"entregado\", \"cancelado\"].includes(s.estado)) return \"cerrado\";",
+      "return \"registro\";"
+    ]
+  },
+  "C1": {
+    "familia": "entrega",
+    "pregunta": "La dirección cambió una vez con el paquete ya reservado. ¿Qué ocurre si se intenta despachar de inmediato?",
+    "entrada": {
+      "unidades": 1,
+      "eventos": [
+        {
+          "accion": "alta",
+          "direccion": "Uno"
+        },
+        {
+          "accion": "reservar"
+        },
+        {
+          "accion": "corregir",
+          "direccion": "Dos"
+        },
+        {
+          "accion": "despachar"
+        }
+      ]
+    },
+    "citas": [
+      "salida.mjs:10",
+      "ventanilla.mjs:27"
+    ],
+    "esperado": {
+      "resultado": "falta rótulo",
+      "bandeja": "almacén",
+      "estado": "reservado",
+      "unidades": 0,
+      "destino": "Dos",
+      "rotulo": null
+    },
+    "reales": [
+      {
+        "resultado": "registrado",
+        "bandeja": "registro",
+        "estado": "listo",
+        "via": "ruta",
+        "destino": "Uno",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 1
+      },
+      {
+        "resultado": "separado",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Uno",
+        "rotulo": "Uno",
+        "folio": "N14",
+        "unidades": 0
+      },
+      {
+        "resultado": "reimprimir",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Dos",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 0
+      },
+      {
+        "resultado": "falta rótulo",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "ruta",
+        "destino": "Dos",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 0
+      }
+    ],
+    "fuentes": [
+      "if (!s.rotulo || s.rotulo !== s.destino) return \"falta rótulo\";",
+      "if ([\"reimprimir\", \"falta rótulo\", \"separado\", \"impreso\"].includes(resultado)) return \"almacén\";"
+    ]
+  },
+  "C2": {
+    "familia": "entrega",
+    "pregunta": "La persona llega a recoger un paquete reservado con un comprobante equivocado. ¿Quién tiene que atender el caso y en qué estado queda?",
+    "entrada": {
+      "unidades": 2,
+      "eventos": [
+        {
+          "accion": "alta",
+          "via": "mostrador"
+        },
+        {
+          "accion": "reservar"
+        },
+        {
+          "accion": "entregar",
+          "comprobante": "N13"
+        }
+      ]
+    },
+    "citas": [
+      "salida.mjs:18",
+      "ventanilla.mjs:28"
+    ],
+    "esperado": {
+      "resultado": "revisar recibo",
+      "bandeja": "mostrador",
+      "estado": "reservado",
+      "unidades": 1,
+      "destino": "sucursal",
+      "rotulo": "sucursal"
+    },
+    "reales": [
+      {
+        "resultado": "registrado",
+        "bandeja": "registro",
+        "estado": "listo",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": null,
+        "folio": "N14",
+        "unidades": 2
+      },
+      {
+        "resultado": "separado",
+        "bandeja": "almacén",
+        "estado": "reservado",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": "sucursal",
+        "folio": "N14",
+        "unidades": 1
+      },
+      {
+        "resultado": "revisar recibo",
+        "bandeja": "mostrador",
+        "estado": "reservado",
+        "via": "mostrador",
+        "destino": "sucursal",
+        "rotulo": "sucursal",
+        "folio": "N14",
+        "unidades": 1
+      }
+    ],
+    "fuentes": [
+      "if (local && comprobante !== s.folio) return \"revisar recibo\";",
+      "if ([\"revisar recibo\", \"esperar visita\"].includes(resultado)) return \"mostrador\";"
+    ]
+  }
+}

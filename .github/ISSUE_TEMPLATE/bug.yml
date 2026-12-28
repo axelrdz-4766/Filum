@@ -1,0 +1,28 @@
+name: Reportar un fallo
+description: Algo falló o se comportó de forma inesperada.
+title: "[Fallo] "
+labels: ["beta", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Usa un ejemplo sin datos privados. Omite claves, enlaces de conexión y archivos del proyecto.
+  - type: textarea
+    id: recorrido
+    attributes:
+      label: ¿Qué intentabas hacer y qué ocurrió?
+      placeholder: Seleccioné una flecha y le pedí al chat que me explicara la salida. Me llevó a otro dibujo.
+    validations:
+      required: true
+  - type: textarea
+    id: expectativa
+    attributes:
+      label: ¿Qué esperabas ver?
+  - type: input
+    id: entorno
+    attributes:
+      label: Sistema, versión de Filum y agente, si los conoces
+      placeholder: Windows 11, escritorio, Codex Desktop
+  - type: textarea
+    id: repetir
+    attributes:
+      label: ¿Puedes repetirlo? ¿Qué pasos seguiste?

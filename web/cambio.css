@@ -1,0 +1,574 @@
+/* El panel sigue en el mismo paso mientras se prepara o revisa un cambio. */
+.panel .form-contrato > fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.form-contrato > fieldset > label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #504465;
+}
+.panel .form-contrato textarea,
+.panel .intento-contrato textarea {
+  color: var(--tinta);
+  background: white;
+  font:
+    400 1rem/1.45 system-ui,
+    sans-serif;
+  width: 100%;
+  padding: 8px 10px;
+  min-height: 52px;
+  border: 1px solid #d4cde2;
+  border-radius: 8px;
+}
+.form-contrato > fieldset > label:first-of-type textarea {
+  min-height: 88px;
+}
+.form-contrato > fieldset > label textarea:focus,
+.intento-contrato textarea:focus {
+  border-color: #8063ca;
+  outline: 3px solid #ede8fd;
+}
+.panel .form-contrato fieldset > details {
+  margin: 8px 0;
+}
+.panel .form-contrato summary {
+  font-size: 0.94rem;
+  color: #5c448d;
+  cursor: pointer;
+}
+.form-contrato button.usar-borrador {
+  justify-self:start;
+  color:#553c91;
+  font-size:.87rem;
+  font-weight:600;
+  background:#f6f2ff;
+  padding:8px 12px;
+}
+.form-contrato button.usar-borrador:hover {background:#ede6ff;}
+.form-contrato .botones-contrato {
+  margin-top: 14px;
+}
+.panel .botones-contrato button,
+.panel .intento-contrato button,
+.historial button {
+  min-height: 37px;
+  padding: 7px 10px;
+}
+.panel .accion-principal:not(:disabled) {
+  background: #6246a8;
+  color: white;
+  font-weight: 600;
+  border-color: #6447aa;
+}
+.panel .accion-principal:not(:disabled):hover {
+  background: #4f358e;
+}
+.panel .botones-contrato .accion-principal {
+  flex: 1 0 100%;
+  min-height: 40px;
+  order: -1;
+}
+.panel .botones-contrato small {
+  color: #5e546f;
+}
+.panel .ficha-contrato h3.peticion-larga,
+.historial h3 {
+  font:
+    550 1rem/1.5 system-ui,
+    sans-serif;
+  color: #392e53;
+  overflow-wrap: anywhere;
+}
+.ficha-contrato .acuerdo-acciones {
+  margin-bottom: 14px;
+}
+.panel .ficha-contrato > .acuerdo-acciones button:not(.accion-principal) {
+  color: #61537a;
+  font-size: 0.9rem;
+}
+.panel .ficha-contrato > .acuerdo-acciones button:only-child {
+  margin: 0;
+}
+.panel .ficha-contrato .revision-contrato {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  scroll-margin-top: 12px;
+}
+.panel .ficha-contrato:has(.revision-contrato) > small {
+  display: none;
+}
+.panel .revision-contrato:focus {
+  outline: none;
+}
+.revision-contrato .cabecera-revision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #59428a;
+  gap: 4px;
+}
+.cabecera-revision button {
+  font-size: 1.3rem;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.destino-revision .carpeta-revision {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+.resumen-destino,
+.destino-revision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  color: #57447e;
+  background: #f5f2ff;
+  padding: 0.62rem 0.78rem;
+  border-radius: 10px;
+  margin-top: 0.5rem;
+  font-size: 0.89rem;
+}
+.panel .revision-contrato strong {
+  font-weight: 650;
+}
+.panel .revision-contrato h3 {
+  margin: 1rem 0;
+}
+.panel .revision-contrato .objetivos {
+  padding-left: 20px;
+}
+.objetivos li + li {
+  margin-top: 7px;
+}
+.archivos-del-criterio {
+  margin-top: 4px;
+  color: #575069;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.archivos-del-criterio code {
+  color: #4b357d;
+  white-space: normal;
+}
+.autorizacion-local {
+  padding-top: 12px;
+  border-top: 1px solid var(--linea);
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.revision-contrato .autorizacion-local pre {
+  margin: 4px 0 10px;
+  color: #413459;
+  background: #f7f5fc;
+  padding: 8px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.falta-acuerdo,
+.ficha-contrato [role="alert"] {
+  color: #814412;
+  background: #fff6e8;
+  border-radius: 9px;
+  padding: 9px;
+  margin-block: 8px;
+}
+.falta-acuerdo ul {
+  padding-left: 16px;
+}
+[data-estado="activo"] {
+  --color-fase: #6141a9;
+  --base-fase: #f0ebff;
+}
+[data-estado="listo"] {
+  --color-fase: #146651;
+  --base-fase: #eaf8f1;
+}
+[data-estado="pendiente"] {
+  --color-fase: #794308;
+  --base-fase: #fff4d7;
+}
+[data-estado="error"] {
+  --color-fase: #962e48;
+  --base-fase: #fff0f3;
+}
+.estado-senal {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 11%, transparent);
+}
+.ficha-contrato:has(.intento-contrato .estado-intento) > .estado-revision {
+  display: none;
+}
+.destino-intento {
+  font-size: 0.9rem;
+  color: var(--muda);
+}
+.estado-intento {
+  padding: 11px 12px;
+  display: grid;
+  gap: 4px;
+  color: var(--color-fase);
+  background: var(--base-fase);
+  border-radius: 10px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.estado-intento b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.estado-intento b + span {
+  font-size: 0.92rem;
+}
+.estado-intento [aria-hidden="true"] {
+  flex-shrink: 0;
+}
+.intento-contrato {
+  margin-block: 10px;
+  min-width: 0;
+}
+.intento-contrato > details:not(.resultado-contrato) {
+  margin: 9px 0;
+  color: #554078;
+}
+.intento-contrato label {
+  display: block;
+  line-height: 1.5;
+  margin-block: 12px;
+}
+.intento-contrato label textarea {
+  min-height: 94px;
+  margin-top: 6px;
+  font-family: ui-monospace, monospace;
+}
+.ficha-contrato pre,
+.resultado-contrato pre,
+.historial pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font:
+    0.85rem/1.45 ui-monospace,
+    monospace;
+}
+.panel .resultado-contrato[open],
+.historial .resultado-contrato[open] {
+  border: 0;
+  padding: 0 0 10px;
+}
+.resultado-contrato > summary {
+  color: var(--color-fase);
+  background: var(--base-fase);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 4px;
+  line-height: 1.4;
+}
+.resultado-contrato > summary::-webkit-details-marker {
+  display: none;
+}
+.resultado-contrato .nombre-resultado {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.resultado-contrato .pista-recibo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.resultado-contrato[open] .pista-recibo {
+  display: none;
+}
+.resultado-contrato .pista-recibo:before {
+  content: "›";
+  font-size: 1.2rem;
+  line-height: 0.9;
+}
+.resultado-contrato .recuento-resultado {
+  font-weight: 550;
+  font-size: 0.94rem;
+}
+.resultado-contrato li[data-dictamen] {
+  list-style: none;
+  border-left: 3px solid #f3c778;
+  padding-left: 10px;
+  margin: 8px 0 11px -14px;
+}
+.resultado-contrato li[data-dictamen="pasó"] {
+  border-color: #68bc99;
+}
+.resultado-contrato li[data-dictamen="falló"] {
+  border-color: #ea8198;
+}
+.historial section {
+  overflow-wrap: anywhere;
+}
+.historial header {
+  position: sticky;
+  top: -18px;
+  background: white;
+  padding-block: 8px;
+  z-index: 1;
+}
+.historial h2 {
+  font:
+    1.5rem/1.2 "Filum Manuscrita",
+    sans-serif;
+}
+.historial button {
+  font-size: 0.94rem;
+}
+.historial summary {
+  cursor: pointer;
+}
+.historial section:first-of-type {
+  margin-top: 6px;
+}
+#actividadEjecucion {
+  min-width: 0;
+}
+#actividadEjecucion:empty {
+  display: none;
+}
+.pie .actividad-breve {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.84rem;
+  padding: 5px 9px 5px 12px;
+  background: var(--base-fase);
+  border: 1px solid transparent;
+  color: var(--color-fase);
+  font-weight: 600;
+}
+.pie .actividad-breve:hover {
+  border-color: currentColor;
+}
+.pie .actividad-breve .pedido-breve {
+  font-weight: 400;
+  max-width: 15rem;
+  min-width: 0;
+}
+.pie .actividad-breve span:not(.estado-senal) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pie .actividad-breve span:nth-child(2) {
+  flex-shrink: 0;
+  max-width: calc(100% - 30px);
+}
+#actividadEjecucion:not(:empty) {
+  flex: 1 1 240px;
+}
+@media (max-width: 1150px) {
+  .pie .actividad-breve .pedido-breve {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .panel:has(.revision-contrato, .form-contrato, .ficha-contrato) {
+    min-height: min(56%, 315px);
+  }
+  .panel:has(.peticion-ruta) .medidas-panel {
+    order: 2;
+    position: static;
+  }
+  .panel:has(.ficha-contrato, .form-contrato) {
+    display: flex;
+    flex-direction: column;
+  }
+  .panel:has(.ficha-contrato, .form-contrato) .medidas-panel {
+    order: 2;
+    position: static;
+  }
+  .peticion-ruta {
+    padding-top: 0;
+  }
+  .peticion-ruta h2 {
+    font-size: 1.18rem;
+    margin: 3px 0 7px;
+  }
+  .panel .form-contrato {
+    padding: 8px;
+  }
+  .panel .form-contrato > fieldset > label {
+    margin: 0 0 5px;
+  }
+  .panel .form-contrato > fieldset > label textarea {
+    min-height: 38px;
+    height: 42px;
+    padding: 5px 7px;
+  }
+  .panel .form-contrato > fieldset > label:first-of-type textarea {
+    height: 70px;
+  }
+  .panel .form-contrato .botones-contrato {
+    margin-top: 7px;
+  }
+  .panel .ficha-contrato .acuerdo-acciones {
+    margin-block: 6px;
+  }
+  .panel .ficha-contrato > h3.peticion-larga {
+    font-size: 0.94rem;
+  }
+  #actividadEjecucion:not(:empty) {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .pie .actividad-breve {
+    width: 100%;
+    min-height: 32px;
+    justify-content: space-between;
+  }
+  .pie .actividad-breve .estado-senal {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir]) [data-estado="activo"] .estado-senal {
+    animation: respirar-actividad 1.45s ease-in-out infinite;
+  }
+  :root:not([data-reducir])
+    :is(
+      .estado-intento,
+      .revision-contrato,
+      .peticion-ruta,
+      .resultado-contrato,
+      .historial[open]
+    ) {
+    animation: entrar-cambio 0.21s cubic-bezier(0.18, 0.68, 0.27, 1) both;
+  }
+  :root:not([data-reducir]) .actividad-breve {
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+}
+@keyframes respirar-actividad {
+  0%,
+  100% {
+    transform: scale(0.84);
+    opacity: 0.62;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes entrar-cambio {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) and (min-height: 560px) {
+  .panel:has(.peticion-ruta) {
+    scroll-padding-bottom: 128px;
+  }
+  .panel .peticion-ruta h2:not(:empty) + .form-contrato .paso-peticion {
+    display: none;
+  }
+  .panel .peticion-ruta .botones-contrato {
+    position: sticky;
+    bottom: -7px;
+    z-index: 1;
+    background: white;
+    padding-block: 8px;
+    border-top: 1px solid #e5dfef;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 720px) {
+  .panel .peticion-ruta > small,
+  .panel .peticion-ruta > h2 {
+    display: inline;
+  }
+  .peticion-ruta > small::after {
+    content: " · ";
+  }
+  .panel .peticion-ruta .form-contrato {
+    background: transparent;
+    margin-top: 7px;
+    padding: 0;
+    border: 0;
+  }
+  .panel .peticion-ruta .form-contrato > fieldset > label:first-of-type textarea {
+    height: 60px;
+  }
+}
+
+.form-contrato .paso-peticion {
+  display:block;color:#695692;font-size:.84rem;margin:0 0 8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.panel .form-contrato .guia-peticion,.panel .espera-aprobacion {
+  color:#554873;font-size:.87rem;line-height:1.42;margin:6px 0
+}
+.panel .espera-aprobacion {background:#f6f3fc;border-radius:10px;padding:7px 10px}
+.panel .espera-aprobacion p {margin:0}
+.form-contrato button.manual small {display:block;font-size:.76rem}
+.panel .vincular-proyecto {margin:8px 0;font-size:.9rem}
+.panel .vincular-proyecto summary {font-weight:600;cursor:pointer}
+.panel .vincular-proyecto input {margin:.35rem 0}
+.vincular-proyecto input[type=checkbox] {width:auto;margin-inline-end:.45rem}
+.destino-cambio {display:grid;gap:4px;margin:.55rem 0;overflow-wrap:anywhere}
+.destino-cambio p {margin:0}
+.ejemplo-criterio {display:grid;gap:4px;overflow-wrap:anywhere;padding:8px;margin:.45rem 0;background:var(--papel,#faf9ff);border-inline-start:3px solid #846fc1}
+.ejemplo-criterio pre {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:4px 0}
+.ejemplo-criterio[data-cobertura=parcial] {border-color:#bd7d21}
+.form-contrato .solo-comprobar {display:flex;align-items:center;gap:6px}
+.form-contrato .solo-comprobar input {width:auto}
+.alcance-editable fieldset {display:grid;gap:.35rem;min-width:0;margin:.5rem 0}
+.panel .vincular-proyecto p {margin:.45rem 0}
+.panel .contratos-panel .proponer-cambio {min-height:38px;padding:8px 14px;margin:4px 0 8px}
+@media(max-width:650px){
+  .panel .form-contrato .guia-peticion{font-size:.8rem;margin:3px 0}
+  .panel .form-contrato .paso-peticion{font-size:.78rem;margin-bottom:4px}
+}
+
+#conexionLocal .vincular-proyecto {margin:12px 0}
+#conexionLocal .vincular-proyecto label {display:grid;gap:6px}
+#conexionLocal .vincular-proyecto input {min-width:0;padding:8px}
+#conexionLocal .vincular-proyecto button {margin-top:10px}
+.vincular-proyecto .ruta-manual {margin:10px 0 4px;font-size:.9rem}
+
+.cabecera-revision .saltar-decision {
+  margin-left:auto;
+  color:#543996;
+  font-size:.83rem;
+  width:auto;
+  padding:4px 8px;
+}
+.revision-contrato .objetivo-revision {display:block;margin-top:1rem}
+.panel .revision-contrato .objetivo-revision + h3 {margin-top:.25rem}
+.cuenta-comprobaciones {font-size:.87rem; color:#57447e; margin-top:.3rem}
+.plan-comprobacion {display:block; color:#514473; margin-top:.25rem}
+.plan-comprobacion[data-pendiente] {color:#835315}
+.autorizacion-local:focus-visible {outline:2px solid #7651bc; outline-offset:3px; border-radius:6px}
+.revision-contrato .falta-acuerdo {overflow-wrap:anywhere}
+.revision-contrato .falta-acuerdo button {margin-top:6px;max-width:100%;overflow-wrap:anywhere}
