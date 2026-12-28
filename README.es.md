@@ -3,7 +3,7 @@
 
 **Piensa en sistemas. Construye con IA.**
 
-[English](README.md) · [Descargar la beta](https://github.com/axelrdz-4766/Filum/releases) · [Ver la demo · 75 s](docs/launch/demo-es.mp4) · [Conectar un agente](docs/conexiones.md)
+[English](README.md) · [Descargar la beta](https://github.com/axelrdz-4766/Filum/releases) · [Ver la demo · 75 s](docs/launch/demo-es.mp4) · [Tutorial](https://filum-web.pages.dev/es/tutorial/) · [Guía](https://filum-web.pages.dev/es/guide/) · [Conectar un agente](docs/conexiones.md)
 
 Filum es una pizarra local para diseñar software con un agente de IA. Dibuja una idea o abre un proyecto y sigue lo que ocurre al pulsar un botón. Selecciona el paso que quieres cambiar. Tu agente puede ver esa selección, consultar el código y proponerte un cambio.
 

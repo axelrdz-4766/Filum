@@ -3,7 +3,7 @@
 
 **Think in systems. Build with AI.**
 
-[Español](README.es.md) · [Download the beta](https://github.com/axelrdz-4766/Filum/releases) · [Watch the demo · 75 s](docs/launch/demo-en.mp4) · [Connect an agent](docs/agents.md)
+[Español](README.es.md) · [Download the beta](https://github.com/axelrdz-4766/Filum/releases) · [Watch the demo · 75 s](docs/launch/demo-en.mp4) · [Tutorial](https://filum-web.pages.dev/tutorial/) · [Guide](https://filum-web.pages.dev/guide/) · [Connect an agent](docs/agents.md)
 
 Filum is a local whiteboard for designing software with an AI agent. Draw a new idea or open a project and follow what happens when someone clicks a button. Select the exact step you want to change. Your agent can see that selection, inspect the code behind it and propose a change.
 
